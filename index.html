@@ -149,7 +149,7 @@ section>.mi{margin-bottom:8px}
 /* ===== إعدادات Firebase (راجع README) ===== */
 const CFG={apiKey:"AIzaSyCqwamZj3Gb9Uwh8YWCyPFp_MkL7tzSNGg",dbUrl:"https://ttoa-1575d-default-rtdb.firebaseio.com",adminEmail:"reda600w@gmail.com"};
 const READY=!/PASTE|PROJECT_ID/.test(CFG.apiKey+CFG.dbUrl);
-const COMPANY='منصة تطوع',DEV='رضا بن رضا محمد الإبراهيم',TG='https://t.me/Tator_aas1';
+const COMPANY='منصة تطوع',DEV='رضا بن محمد الإبراهيم',TG='https://t.me/Tator_aas1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={g:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
