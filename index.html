@@ -1,626 +1,1506 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>منصة تطوع</title>
-<meta name="description" content="منصة تطوع: اكتشف فرص التطوع، سجّل وقتك، واحصل على مكافأتك.">
-<meta name="theme-color" content="#0b8a68">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤝</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#eef3f1;--card:#fff;--ink:#14283a;--mut:#5d6f7c;--g:#0b8a68;--gd:#066349;--on:#fff;--gold:#e0a030;--line:#d9e3df;--red:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b24;--card:#17262f;--ink:#e8f0ee;--mut:#9ab0ab;--g:#2fc79c;--gd:#1f9e7a;--on:#06251c;--line:#27404a;--gold:#f0b94d;--red:#ff7b6b}}
-:root[data-theme="dark"]{--bg:#0f1b24;--card:#17262f;--ink:#e8f0ee;--mut:#9ab0ab;--g:#2fc79c;--gd:#1f9e7a;--on:#06251c;--line:#27404a;--gold:#f0b94d;--red:#ff7b6b}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 'IBM Plex Sans Arabic',Tahoma,sans-serif}
-#app{max-width:640px;margin:auto;padding:16px 16px 60px}
-header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 14px}
-.logo{font-size:1.625rem;color:var(--g)}
-header div{display:flex;gap:10px;align-items:center;font-size:0.875rem;color:var(--mut)}
-.lnk{background:none;border:0;color:var(--g);font:inherit;cursor:pointer;text-decoration:underline}
-nav,.seg{display:flex;gap:6px;background:var(--line);padding:4px;border-radius:12px;margin-bottom:16px}
-nav button,.seg button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-weight:500;padding:10px 4px;border-radius:9px;cursor:pointer}
-nav .on,.seg .on{background:var(--card);color:var(--g);box-shadow:0 1px 3px #0002}
-.auth h1{font-size:3.75rem;margin:36px 0 4px;color:var(--g);line-height:1.1}
-.auth>p{color:var(--mut);margin:0 0 24px;font-size:1.125rem}
-label{display:block;font-size:0.875rem;color:var(--mut);margin-bottom:12px}
-input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
-:is(input,select,textarea,button):focus-visible{outline:2px solid var(--g);outline-offset:1px}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--g);color:var(--on);font:inherit;font-weight:700;cursor:pointer;margin-top:6px}
-.btn:active{background:var(--gd)}
-.card{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--g);border-radius:10px;margin-bottom:10px;overflow:hidden}
-.card.paid{border-inline-start-color:var(--gold)}
-.row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:14px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
-.row b{display:block}.row small{color:var(--mut)}
-.chip{font-style:normal;font-size:0.8125rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--line);white-space:nowrap}
-.chip.gold{background:var(--gold);color:#2b1c00}
-.more{margin:0;padding:0 14px 8px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
-.more dt{color:var(--mut);font-size:0.875rem}.more dd{margin:0}
-.card>.btn,.card>.del{margin:8px 14px 14px;width:calc(100% - 28px)}
-.del{padding:10px;border:1px solid var(--red);color:var(--red);background:none;border-radius:10px;font:inherit;cursor:pointer}
-.timer{text-align:center}
-.dial{width:230px;height:230px;border-radius:50%;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:8px solid var(--g);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
-.dial span{font-size:2.375rem;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
-.dial small{color:var(--mut)}
-.dial.on{background:var(--g);color:var(--on);animation:p 2s infinite}
-.dial.on small{color:var(--on)}
-@keyframes p{50%{box-shadow:0 0 0 14px #0b8a6830}}
-@media (prefers-reduced-motion:reduce){.dial.on{animation:none}}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-.stats b{display:block;font-size:1.1875rem;color:var(--g);direction:ltr}.stats small{color:var(--mut)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-h2{font-size:1.125rem;margin:22px 0 10px}
-.empty{color:var(--mut);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:10px}
-.log{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.9375rem}
-.log small{color:var(--mut);display:block}
-#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;font-size:0.875rem;z-index:9}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-</style>
-<style>
-.who{position:relative}
-.av{width:40px;height:40px;border-radius:50%;border:0;background:var(--g);color:var(--on);font-weight:700;font-size:1.125rem;font-family:inherit;cursor:pointer}
-.menu{position:absolute;inset-inline-end:0;top:48px;z-index:5;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;box-shadow:0 8px 24px #0003;color:var(--ink)}
-.menu[hidden]{display:none}.menu small{color:var(--mut)}
-.warn{background:#fff3d6;color:#5b3d00;border-radius:10px;padding:12px;margin-bottom:14px;font-size:0.875rem}
-.warn .lnk{color:#7a4f00;font-size:0.875rem}
-.pw{position:relative;display:block}.pw input{padding-inline-end:76px}
-.pw button{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-35%);background:none;border:0;color:var(--g);font:inherit;font-size:0.8125rem;cursor:pointer}
-#q{margin:0 0 10px}.btn:disabled{opacity:.6}
-header{justify-content:flex-start;gap:12px}
-.rs{display:flex;gap:14px;justify-content:center;margin:6px 0}
-.rc{width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-content:center;font:inherit;text-align:center}
-.rc i{font-style:normal;font-size:1.5rem;line-height:1.2}.rc small{font-size:0.8125rem}
-.rc.on{background:#fff;color:#14283a;box-shadow:0 0 0 2px var(--g)}
-.pfb{display:flex;align-items:center;gap:12px;font-weight:700}.pfb .ph{width:42px;height:42px;font-size:1.125rem}
-.mi i{font-style:normal}.ins code{font-size:0.75rem;word-break:break-all}
-.hb{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font-size:1.375rem;cursor:pointer}
-.dr{position:fixed;inset:0;z-index:20}.dr[hidden]{display:none}.bk{position:absolute;inset:0;background:#0007}
-.dr aside{position:absolute;top:0;bottom:0;inset-inline-start:0;width:290px;max-width:86%;background:var(--card);padding:calc(20px + env(safe-area-inset-top,0px)) 18px 20px;display:grid;gap:8px;align-content:start;overflow:auto}
-.dr h3{margin:12px 0 2px;font-size:0.875rem;color:var(--mut)}
-.mi{display:block;width:100%;text-align:start;padding:12px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;cursor:pointer}
-.mi.on{border-color:var(--g);color:var(--g);font-weight:700}
-.mdl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92%,460px);max-height:90vh;overflow:auto;background:var(--card);padding:16px;border-radius:16px;display:grid;gap:10px}
-.ins{margin:6px 14px 10px;padding:10px;border-radius:10px;background:var(--bg)}.ins p{margin:4px 0 0;white-space:pre-wrap}
-.pf{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.ph{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--g);color:var(--on);display:inline-flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700}
-.btn.up{width:auto;padding:10px 16px;margin:0}
-:root{--bd:#14283a}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bd:#e8f0ee}}
-:root[data-theme="dark"]{--bd:#e8f0ee}
-.logo,.auth h1{color:var(--g);font-size:2.5rem;font-weight:700;line-height:1.1}.auth h1{font-size:3.375rem}
-.hb{width:56px;height:56px;border:3px solid var(--bd);border-radius:50%;display:grid;place-items:center;background:none;cursor:pointer}
-.bars{display:block;width:26px;height:20px;background:linear-gradient(var(--bd) 0 0) 0 0/100% 3px,linear-gradient(var(--bd) 0 0) 0 50%/100% 3px,linear-gradient(var(--bd) 0 0) 0 100%/100% 3px;background-repeat:no-repeat}
-input,select,textarea{border:3px solid var(--bd);border-radius:16px;font-size:1.125rem;background:var(--card)}
-input::placeholder{color:var(--mut)}
-nav,.seg{background:none;border:3px solid var(--bd);border-radius:16px;padding:8px 10px}
-nav button,.seg button{font-size:1.1875rem}
-nav .on,.seg .on{background:none;box-shadow:none;color:var(--g);font-weight:700}
-.card,.card.paid{border:3px solid var(--bd);border-inline-start-width:8px;border-radius:18px}
-.card{border-inline-start-color:var(--g)}.card.paid{border-inline-start-color:var(--gold)}
-.row{padding:18px 16px}.row b{font-size:1.25rem}
-.stats div{border:3px solid var(--bd);border-radius:16px}.empty{border:2px dashed var(--bd)}.btn{border-radius:16px}
-.more-btn{display:block;margin:18px auto 0;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit;text-align:center}
-.more-btn[hidden]{display:none}.more-btn b{display:block;font-size:2.125rem}
-.dr aside{background:var(--card);color:var(--ink)}.dr h3{color:var(--mut)}
-.mi{background:transparent;border:3px solid var(--bd);border-radius:16px;color:var(--ink);text-align:center;padding:18px;font-size:1.125rem}
-.mi.on{background:var(--g);color:var(--on)}
-.dph .ph{width:84px;height:84px;border:2px solid var(--bd);font-size:2.125rem}
-.rs{border:3px solid var(--bd);background:transparent;border-radius:16px;padding:10px;gap:10px;margin:0}
-.rc{flex:1;width:auto;height:50px;border-radius:50px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;font-size:1.0625rem}
-.rc.on{background:var(--g);color:var(--on);box-shadow:none}.rc small{font-size:inherit}.rc i{font-size:1.125rem}
-.dr .ins{background:var(--bg);color:var(--ink)}.dr .seg button{color:var(--ink)}.dr .seg .on{background:var(--g);color:var(--on)}.dr select{color:var(--ink)}
-.mdl{background:var(--card);border:3px solid var(--bd)}
-html{font-size:clamp(15px,.4vw + 13.4px,19px)}
-@media (min-width:900px){#app{max-width:820px}}
-.dr aside{display:flex;flex-direction:column}
-.ft{margin-top:auto;text-align:center;padding:12px 0;color:var(--mut);font-size:.85rem;line-height:1.8}
-a.mi{text-decoration:none}
-.rs{justify-content:center;gap:18px}
-.rc{flex:none;width:78px;height:78px;border-radius:50%;flex-direction:column;gap:2px}.rc small{font-size:.8rem}
-:root{--act:#8c52ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--act:#9b6bff}}
-:root[data-theme="dark"]{--act:#9b6bff}
-nav .on,.seg .on{color:var(--act)}
-.mi.on,.rc.on,.dr .seg .on{background:var(--act);color:#fff}
-i{font-style:normal}
-h3{margin:16px 0 6px;font-size:.9rem;color:var(--mut)}
-.bdg{--s:34px;--c:#4caf50;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;background:#fff;border:3px solid var(--c);font-size:calc(var(--s)*.55);line-height:1;padding:0;flex:none}
-.t0{--c:#4caf50}.t1{--c:#29b6f6}.t2{--c:#ffb300}.t3{--c:#8d6e63}.t4{--c:#ef6c00}.t5{--c:#e53935}.t6{--c:#8e24aa}.t7{--c:#3949ab}.t8{--c:#00897b}.t9{--c:#fdd835;box-shadow:0 0 10px #fdd835}
-.avw{position:relative;display:inline-block}.avw .bdg{position:absolute;inset-inline-end:-6px;bottom:-6px}
-.id,.dph{display:flex;align-items:center;gap:14px}.id small{display:block;color:var(--mut)}.dr .id small{color:inherit;opacity:.8}
-button.bdg{cursor:pointer}.bdg.lk{filter:grayscale(1);opacity:.35}.bdg.sel{box-shadow:0 0 0 3px var(--act)}
-.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:10px;margin:10px 0;justify-items:center}
-.qh{text-align:center;color:var(--mut);font-size:.9rem;margin:-6px 0 8px;min-height:1.4em}
-.vid{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;margin:10px 0;background:#000;overflow:hidden}.vid iframe{width:100%;height:100%;border:0}
-.mrow{display:flex;align-items:center;gap:12px;text-align:start;margin-bottom:8px;padding:12px}.mrow small{display:block;color:var(--mut)}.mrow .ph{width:46px;height:46px;font-size:20px}
-.msgs{height:50vh;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:8px;border:3px solid var(--bd);border-radius:16px;margin:10px 0}
-.mg{max-width:80%;padding:8px 12px;border-radius:14px;background:var(--bg);align-self:flex-start;white-space:pre-wrap;word-break:break-word}.mg.me{align-self:flex-end;background:var(--g);color:var(--on)}.mg small{display:block;opacity:.7;font-size:.7rem}
-.snd{display:flex;gap:8px}.snd .btn{width:auto;margin:0;padding:0 18px}.snd input{margin:0}
-section>.mi{margin-bottom:8px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطوطة | المنيو الرقمي وإدارة الطلبات</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js for Sound Alerts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- QRCode.js for generating QR codes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        display: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        batoota: {
+                            dark: '#2C1810',
+                            brown: '#5C3317',
+                            karak: '#C67D3B',
+                            gold: '#E09F3E',
+                            cream: '#FDF8F2',
+                            sand: '#F5EBE0',
+                            accent: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FDF8F2;
+            color: #2C1810;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EBE0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C67D3B;
+            border-radius: 9999px;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 159, 62, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(224, 159, 62, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 159, 62, 0); }
+        }
+        .animate-pulse-gold {
+            animation: pulse-ring 2s infinite;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #qr-print-area, #qr-print-area * { visibility: visible; }
+            #qr-print-area {
+                position: fixed;
+                left: 50%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                max-width: 400px;
+                border: 2px solid #2C1810 !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
 </head>
-<body>
-<div id="app"></div>
-<div id="dw" class="dr" hidden></div><div id="md" class="dr" hidden></div><div id="toast" role="status"></div>
-<script>
-/* ===== إعدادات Firebase (راجع README) ===== */
-const CFG={apiKey:"AIzaSyCqwamZj3Gb9Uwh8YWCyPFp_MkL7tzSNGg",dbUrl:"https://ttoa-1575d-default-rtdb.firebaseio.com",adminEmail:"reda600w@gmail.com"};
-const READY=!/PASTE|PROJECT_ID/.test(CFG.apiKey+CFG.dbUrl);
-const COMPANY='منصة تطوع',DEV='رضا بن محمد الإبراهيم',TG='https://t.me/Tator_aas1';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={g:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let S=LS.g('s',null),me=null,isAdmin=false,isAd=false,opps=[],stats={},vols={},insts={},last='',tab='opps',open=null,mode='in',sel=null,q='',flt='all',area='',tick=null,theme=LS.g('th','auto'),lang=LS.g('lg','ar'),pinfo=false,sopen=false,showAll=false,sortBy='rank',lesH=null,clSel=null,comL=null,comSel=null,cq='',chatW=null,chatN='',chatFrom='mem',msgs=[],lastM='',inbox=null;
-const seen=LS.g('seen',{});
-const setTh=()=>{document.documentElement.dataset.theme=theme=='auto'?'':theme};setTh();
-const nz=s=>String(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();
-const LC=()=>({ar:'ar-SA-u-ca-gregory',en:'en-US','en-GB':'en-GB',zh:'zh-CN',ja:'ja-JP'}[lang]);
-const setLg=()=>{const h=document.documentElement;h.lang=lang;h.dir=lang=='ar'?'rtl':'ltr'};setLg();
-const D={},F=[];`منصة تطوع|Volunteer Platform|志愿者平台|ボランティアプラットフォーム
-اكتشف الفرص، سجّل وقتك، واحصل على مكافأتك.|Discover opportunities, log your time, earn your reward.|发现机会，记录时间，获得奖励。|機会を探し、時間を記録し、報酬を得よう。
-دخول|Log in|登录|ログイン
-تسجيل الدخول|Log in|登录|ログイン
-حساب جديد|New account|新账户|新規登録
-إداري|Admin|管理员|管理者
-رمز التحقق|Verification code|验证码|認証コード
-الاسم|Name|姓名|名前
-البريد الإلكتروني|Email|电子邮箱|メールアドレス
-كلمة المرور|Password|密码|パスワード
-إظهار|Show|显示|表示
-إخفاء|Hide|隐藏|非表示
-دخول كإداري|Log in as admin|以管理员登录|管理者としてログイン
-إنشاء الحساب|Create account|创建账户|アカウント作成
-نسيت كلمة المرور؟|Forgot password?|忘记密码？|パスワードをお忘れですか？
-الفرص المتاحة|Available opportunities|可用机会|募集中の機会
-ابحث بالاسم أو الوصف أو المنطقة...|Search by name, description or area...|按名称、描述或地区搜索...|名前・説明・地域で検索...
-كل المناطق|All areas|所有地区|すべての地域
-الكل|All|全部|すべて
-بمكافأة|Paid|有报酬|報酬あり
-بدون مكافأة|Unpaid|无报酬|報酬なし
-لا توجد فرص مطابقة حاليًا.|No matching opportunities.|暂无匹配的机会。|該当する機会はありません。
-الفرص|Opportunities|机会|機会
-البحث:|Search:|搜索：|検索：
-فرز|Sort|排序|並べ替え
-المزيد|More|更多|もっと見る
-عرض أقل|Show less|收起|閉じる
-الأنسب|Best match|最佳匹配|おすすめ順
-الأحدث|Newest|最新|新着順
-الأعلى مكافأة|Highest reward|报酬最高|報酬が高い順
-الأقرب موعدًا|Soonest|最近日期|日付が近い順
-الدروس|Lessons|课程|レッスン
-مجتمع|Community|社区|コミュニティ
-رسائلي|My messages|我的消息|メッセージ
-ابحث عن عضو...|Search members...|搜索成员...|メンバーを検索...
-فرص محتسبة|Counted opportunities|已计入机会|カウント済み機会
-ساعة|hours|小时|時間
-الإنجازات|Achievements|成就|実績
-مراسلة|Message|发消息|メッセージ
-اكتب رسالة...|Type a message...|输入消息...|メッセージを入力...
-إرسال|Send|发送|送信
-ابدأ المحادثة بأول رسالة.|Start the conversation.|开始对话。|会話を始めましょう。
-لا يوجد أعضاء بعد.|No members yet.|暂无成员。|メンバーはまだいません。
-لا توجد رسائل بعد.|No messages yet.|暂无消息。|メッセージはまだありません。
-الخصوصية|Privacy|隐私|プライバシー
-ظاهر في المجتمع|Visible in Community|在社区可见|コミュニティに表示
-مخفي|Hidden|隐藏|非表示
-فتح الفيديو|Open video|打开视频|動画を開く
-تنزيل الفيديو|Download video|下载视频|動画をダウンロード
-التصنيفات|Ranks|等级|ランク
-تغيير كلمة المرور|Change password|修改密码|パスワード変更
-▶ تشغيل الفيديو|▶ Play video|▶ 播放视频|▶ 動画を再生
-~المستوى|Level|等级|レベル
-~للتصنيف التالي|to next rank|到下一等级|次のランクまで
-~باقي|Remaining:|剩余：|あと
-~فرصة مختلفة|different opportunities|不同的机会|異なる機会
-تُحتسب الفرصة للتصنيف بعد 30 دقيقة تطوع فأكثر، وكل 4 فرص مختلفة تفتح تصنيفًا جديدًا.|An opportunity counts after 30+ minutes of volunteering; every 4 different opportunities unlock a new rank.|在某机会志愿满30分钟才计入；每4个不同机会解锁一个新等级。|30分以上活動した機会のみカウント。異なる4つの機会ごとに新ランク。
-تُحتسب الجلسة للتصنيف بعد 30 دقيقة وبفرصة مختلفة|A session counts for rank after 30 min, on a different opportunity|满30分钟且为不同机会才计入等级|30分以上かつ異なる機会でランク対象
-هذه الفرصة محتسبة سابقًا|This opportunity was already counted|该机会已计入|この機会はカウント済み
-✓ ستُحتسب للتصنيف|✓ Will count for rank|✓ 将计入等级|✓ ランク対象になります
-متبقٍ لتُحتسب للتصنيف|Left to count for rank|距计入等级还需|ランク対象まであと
-دقيقة|min|分钟|分
-~ (فرصة محتسبة سابقًا)| (already counted)| (已计入)| (カウント済み)
-~ (أقل من 30 دقيقة، لا تُحتسب للتصنيف)| (under 30 min, not counted for rank)| (不足30分钟，不计入等级)| (30分未満のためランク対象外)
-~يُفتح عند|Unlocks at|解锁需要|解放条件:
-~مفتوح|Unlocked|已解锁|解放済み
-~وصلت لأعلى تصنيف|You reached the top rank|已达最高等级|最高ランク到達
-~تصنيف جديد|New rank|新等级|新ランク
-تواصل معنا|Contact us|联系我们|お問い合わせ
-المطوّر|Developer|开发者|開発者
-رجوع|Back|返回|戻る
-~مدعومة|Sponsored|赞助|スポンサー
-لا توجد فعاليات مدعومة حاليًا. اضغط «المزيد» لاستعراض كل الفرص.|No sponsored events right now. Tap “More” to browse all opportunities.|暂无赞助活动，点击“更多”查看全部。|スポンサー付きの活動はありません。「もっと見る」で全件表示。
-لا توجد دروس بعد. انضم إلى فرصة لتظهر تعليماتها هنا.|No lessons yet. Join an opportunity to see its instructions here.|暂无课程，加入机会后可在此查看说明。|レッスンはまだありません。参加すると案内が表示されます。
-المؤقت|Timer|计时器|タイマー
-ملفي|My profile|我的资料|マイページ
-المنطقة|Area|地区|地域
-البدء|Start|开始|開始
-التاريخ|Date|日期|日付
-تعريف الفرصة|Description|机会介绍|概要
-المال|Reward|报酬|報酬
-الاهتمام|Interest|关注度|関心
-التعليمات والإرشادات|Instructions & guidance|说明与指南|案内と注意事項
-سجّل الدخول للانضمام|Log in to join|登录后加入|ログインして参加
-ابدأ المؤقت|Start timer|开始计时|タイマー開始
-انضم إلى الفرصة|Join this opportunity|加入此机会|この機会に参加
-تطوع بدون مكافأة|Unpaid volunteering|无偿志愿|無償ボランティア
-الفرصة|Opportunity|机会|機会
-اضغط للبدء|Tap to start|点击开始|タップして開始
-اضغط للإيقاف|Tap to stop|点击停止|タップして停止
-إجمالي وقتك|Your total time|总时长|合計時間
-ر.س مكافآت|SAR earned|已获报酬 (SAR)|獲得報酬 (SAR)
-جلسات|Sessions|次数|回数
-تغيير الصورة|Change photo|更换头像|写真を変更
-نبذة تعريفية|About you|个人简介|自己紹介
-ساعات تطوع سابقة (تُجمع مع وقت المؤقت)|Previous volunteer hours (added to timer)|以往志愿时长（与计时器累计）|過去のボランティア時間（タイマーと合算）
-حفظ الملف الشخصي|Save profile|保存资料|プロフィールを保存
-إجمالي الوقت|Total time|总时间|合計時間
-سجل التطوع|Volunteer log|志愿记录|活動履歴
-لم تسجل أي جلسة بعد. ابدأ المؤقت من تبويب المؤقت.|No sessions yet. Start the timer from the Timer tab.|尚无记录，请在“计时器”页开始。|記録はまだありません。タイマーを開始してください。
-الملف الشخصي|Profile|个人资料|プロフィール
-المعرّف|ID|编号|ID
-تعديل الملف|Edit profile|编辑资料|プロフィール編集
-نوع الحساب|Account type|账户类型|アカウント種別
-فرد|Individual|个人|個人
-الإعدادات|Settings|设置|設定
-العرض|Display|显示|表示モード
-تلقائي|Auto|自动|自動
-فاتح|Light|浅色|ライト
-مظلم|Dark|深色|ダーク
-اللغة|Language|语言|言語
-حذف الحساب نهائيًا|Delete account permanently|永久删除账户|アカウントを完全に削除
-تسجيل الخروج|Log out|退出登录|ログアウト
-نعم، احذف حسابي|Yes, delete my account|是，删除我的账户|はい、削除します
-تراجع|Go back|返回|戻る
-تنزيل البطاقة كصورة|Download card as image|下载卡片图片|カードを画像で保存
-إغلاق|Close|关闭|閉じる
-جارٍ التحميل...|Loading...|加载中...|読み込み中...
-جارٍ التنفيذ...|Working...|处理中...|処理中...
-تم تسجيل الخروج|Logged out|已退出|ログアウトしました
-رمز التحقق غير صحيح|Incorrect verification code|验证码错误|認証コードが正しくありません
-أدخل بريدًا إلكترونيًا صحيحًا|Enter a valid email|请输入有效邮箱|有効なメールを入力してください
-أدخل اسمك|Enter your name|请输入姓名|名前を入力してください
-هذا الحساب موجود بالفعل، سجّل الدخول من هنا|Account already exists, log in here|账户已存在，请在此登录|アカウントは既にあります。こちらからログイン
-البريد أو كلمة المرور غير صحيحة|Incorrect email or password|邮箱或密码错误|メールまたはパスワードが違います
-كلمة المرور يجب ألا تقل عن 6 خانات|Password must be at least 6 characters|密码至少6位|パスワードは6文字以上です
-تعذر الاتصال، تحقق من الإنترنت وأعد المحاولة|Connection failed, please try again|连接失败，请重试|接続に失敗しました。再試行してください
-تم حفظ الملف الشخصي|Profile saved|资料已保存|保存しました
-تم تحديث الصورة|Photo updated|头像已更新|写真を更新しました
-بدأ احتساب الوقت|Timer started|计时开始|計測を開始しました
-سجّل الدخول أولًا|Please log in first|请先登录|先にログインしてください
-🔒 الصلاحية الإدارية غير متاحة لحسابك|🔒 Admin access is not available for your account|🔒 您的账户没有管理员权限|🔒 このアカウントには管理者権限がありません
-أُضيفت فرصة تطوع جديدة|A new opportunity was added|有新的志愿机会|新しい機会が追加されました
-تم حذف حسابك نهائيًا|Your account was deleted|账户已删除|アカウントを削除しました
-~ر.س / ساعة|SAR / hour|里亚尔 / 小时|SAR / 時間
-~ر.س/س|SAR/h|里亚尔/时|SAR/時
-~ر.س|SAR|里亚尔|SAR
-~زائر|visitors|访客|訪問者
-~متطوع|volunteers|志愿者|ボランティア
-~بطاقة التطوع|Volunteer card|志愿卡|ボランティアカード
-~رقم|No.|编号|番号
-~تم تسجيل |Logged |已记录 |記録: 
-~تم انضمامك! رقمك التسلسلي |You joined! Your number: |已加入！您的编号：|参加しました！番号: `.split('\n').forEach(r=>{const p=r.split('|');p.length==4&&(p[0][0]=='~'?F.push([p[0].slice(1),...p.slice(1)]):D[p[0]]=p)});
-const tr=s=>{if(lang=='ar'||!s)return s;const k=lang=='zh'?2:lang=='ja'?3:1,t=s.trim(),d=D[t];if(d)return s.replace(t,d[k]);let o=s;for(const f of F)o=o.split(f[0]).join(f[k]);return o};
-function i18n(r){if(lang=='ar'||!r)return;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=tr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}r.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder))}
-const hms=ms=>{const s=Math.floor(ms/1000);return[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':')};
-const totMs=u=>u.prior*6e4+(u.tot??u.logs.reduce((s,l)=>s+l.ms,0));
-const earn=u=>u.ern??u.logs.reduce((s,l)=>s+l.ms/36e5*l.rate,0);
-const pay=r=>r>0?r+' ر.س / ساعة':'تطوع بدون مكافأة';
-const fDate=d=>{const x=new Date(d+'T00:00');return isNaN(x)?d:x.toLocaleDateString(LC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-const fTime=t=>{const x=new Date('1970-01-01T'+t);return isNaN(x)?t:x.toLocaleTimeString(LC(),{hour:'numeric',minute:'2-digit'})};
-function toast(m){const t=$('#toast');t.textContent=tr(m);t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
-const ER={EMAIL_EXISTS:'هذا البريد مسجّل مسبقًا، سجّل الدخول',INVALID_LOGIN_CREDENTIALS:'البريد أو كلمة المرور غير صحيحة',EMAIL_NOT_FOUND:'لا يوجد حساب بهذا البريد',INVALID_PASSWORD:'كلمة المرور غير صحيحة',WEAK_PASSWORD:'كلمة المرور يجب ألا تقل عن 6 خانات',INVALID_EMAIL:'البريد الإلكتروني غير صالح',MISSING_PASSWORD:'أدخل كلمة المرور',TOO_MANY_ATTEMPTS:'محاولات كثيرة، انتظر قليلًا ثم أعد المحاولة','Permission denied':'ليست لديك صلاحية لهذا الإجراء'};
-const msg=e=>ER[Object.keys(ER).find(k=>String(e.message).includes(k))]||(/fetch|network|load failed/i.test(e.message)?'تعذر الاتصال، تحقق من الإنترنت وأعد المحاولة':'تعذر إكمال العملية ('+String(e.message).slice(0,80)+')');
- 
-/* ===== Firebase عبر REST ===== */
-const J=async(u,o)=>{const r=await fetch(u,o),d=await r.json().catch(()=>null);if(!r.ok)throw new Error(d?.error?.message||(typeof d?.error=='string'?d.error:'')||'NET');return d};
-const post=(u,b)=>J(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-const au=(m,b)=>post('https://identitytoolkit.googleapis.com/v1/accounts:'+m+'?key='+CFG.apiKey,b);
-async function tok(){if(!S)return null;if(Date.now()>S.exp-6e4){const r=await J('https://securetoken.googleapis.com/v1/token?key='+CFG.apiKey,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+S.rt});S.idt=r.id_token;S.rt=r.refresh_token;S.exp=Date.now()+r.expires_in*1e3;LS.s('s',S)}return S.idt}
-const rd=async(p,m='GET',b)=>{const t=await tok();return J(CFG.dbUrl+'/'+p+'.json'+(t?'?auth='+t:''),{method:m,body:b===undefined?undefined:JSON.stringify(b)})};
-const pid=o=>[S.uid,o].sort().join('_');
-const pubOf=u=>({n:u.name,p:u.photo||'',b:u.bio||'',q:qualN(u),s:sessN(u),h:Math.round(totMs(u)/36e4)/10,v:u.hide?0:1,t:Date.now()});
-const save=()=>Promise.all([rd('users/'+S.uid,'PUT',me),rd('pub/'+S.uid,'PUT',pubOf(me))]).catch(e=>toast(msg(e)));
-const typing=()=>/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName);
- 
-async function pull(){try{const o=await rd('opps')||{},st=await rd('stats')||{};const l=Object.entries(o).map(([id,v])=>({...v,id})).sort((a,b)=>b.ts-a.ts),j=JSON.stringify([l,st]);
- if(j!==last&&!typing()){const grew=last&&l.length>opps.length;last=j;opps=l;stats=st;if(grew)toast('أُضيفت فرصة تطوع جديدة');render()}}catch(e){}}
-async function enter(){isAd=S.email.toLowerCase()==CFG.adminEmail.toLowerCase()||!!(await rd('admins/'+S.uid).catch(()=>null));isAdmin=isAd;
- me=await rd('users/'+S.uid)||{name:S.email.split('@')[0]};me.logs=me.logs||[];me.prior=me.prior||0;me.bio=me.bio||'';me.run=me.run||null;me.joined=me.joined||{};me.email=S.email;rd('pub/'+S.uid,'PUT',pubOf(me)).catch(()=>{});
- tab=isAd?'adm':'opps';render()}
-async function loadVol(id){const j=await rd('joins/'+id)||{};vols[id]=await Promise.all(Object.entries(j).sort((a,b)=>a[1]-b[1]).map(async([uid])=>({uid,...(await rd('users/'+uid).catch(()=>null)||{})})));render()}
-async function ldInst(id){try{insts[id]=await rd('inst/'+id)||''}catch(e){insts[id]=''}render()}
-const inc=(id,k,n)=>rd(`stats/${id}/${k}`,'PUT',{'.sv':{increment:n}}).catch(()=>{});
-const PER=4;
-const CL=`🌱 بذرة الخير
-🌿 غصن أخضر
-🌼 زهرة الأمل
-🌳 شجرة وارفة
-🍎 ثمرة الجهد
-💧 قطرة خير
-🌊 موجة عطاء
-🌈 قوس الأمل
-🕊️ حمامة الوئام
-🦋 فراشة التغيير
-🕯️ شمعة منيرة
-💡 فكرة مضيئة
-⭐ نجمة صاعدة
-🌅 فجر جديد
-🔥 شعلة الحماس
-🧱 لبنة بناء
-🧰 صندوق الأدوات
-🧭 بوصلة الطريق
-🧗 متسلق الهمم
-🏔️ قمة العزم
-🐝 نحلة نشيطة
-🐪 جمل الصبر
-🦅 صقر الهمة
-🦁 أسد الشجاعة
-🦄 فريد نادر
-❤️ قلب كبير
-🤝 يد بيد
-🙌 كفّ العطاء
-💪 ساعد قوي
-💝 هدية صادقة
-💠 ماسة زرقاء
-🥉 برونزية الأثر
-🥈 فضية الأثر
-🥇 ذهبية الأثر
-🏆 كأس التميز
-📖 كتاب الحكمة
-🎯 هدف دقيق
-🎨 لمسة جمال
-🔭 بعد نظر
-🧠 عقل مدبّر
-🚀 صاروخ الطموح
-🌍 كوكب الخير
-🌌 مجرة العطاء
-🌠 شهاب التمنّي
-⚡ برق الإنجاز
-🏰 حصن الخير
-🏛️ صرح المجد
-🎖️ وسام الشرف
-👑 تاج الخير
-♾️ خالد الأثر`.split('\n').map(r=>{const i=r.indexOf(' ');return[r.slice(0,i),r.slice(i+1)]});
-const MIN=30*6e4,kk=k=>String(k).replace(/[.$#\[\]\/]/g,'_'),legacy=u=>Object.fromEntries((u.logs||[]).filter(l=>l.ms>=MIN).map(l=>[kk(l.oid||l.title),1])),qk=u=>u.qual||legacy(u),qualN=u=>Object.keys(qk(u)).length;
-const sessN=u=>u.sess??u.logs?.length??0,lvl=u=>Math.min(49,Math.floor(qualN(u)/PER)),cname=l=>lang=='ar'?CL[l][1]:'المستوى '+(l+1);
-const bdg=(l,s)=>`<span class="bdg t${l/5|0}" style="--s:${s}px" title="${esc(cname(l))}">${CL[l][0]}</span>`;
-const idBlock=()=>{const l=lvl(me);return `<div class="id"><div class="avw">${av()}${bdg(l,30)}</div><span>${lang=='ar'?`<b>${cname(l)}</b>`:''}<small>المستوى ${l+1} / 50</small></span></div>`};
-const clSec=()=>{const l=lvl(me),n=qualN(me),s=clSel??l;
- return `<h2>التصنيفات</h2><p>${l<49?`باقي ${(l+1)*PER-n} فرصة مختلفة للتصنيف التالي`:'وصلت لأعلى تصنيف 🎉'}</p><p><small>تُحتسب الفرصة للتصنيف بعد 30 دقيقة تطوع فأكثر، وكل 4 فرص مختلفة تفتح تصنيفًا جديدًا.</small></p><div class="cg">${CL.map((x,i)=>`<button class="bdg t${i/5|0} ${i>l?'lk':''} ${s==i?'sel':''}" style="--s:46px" data-a="cl2" data-v="${i}" aria-label="${esc(cname(i))}">${x[0]}</button>`).join('')}</div><div class="ins"><b>${CL[s][0]} ${cname(s)}</b><br><small>المستوى ${s+1} · ${s<=l?'مفتوح ✓':'يُفتح عند '+s*PER+' فرصة مختلفة'}</small></div>`};
-const isMain=()=>S&&S.email.toLowerCase()==CFG.adminEmail.toLowerCase();
-const admList=async()=>{try{return JSON.parse(await rd('inst/_admins')||'[]')}catch(e){return[]}};
-const admSave=l=>rd('inst/_admins','PUT',JSON.stringify(l));
-const fids=()=>opps.filter(o=>o.slot>0).sort(byS).slice(0,3).map(o=>o.id);
-const parseL=s=>{try{const o=JSON.parse(s);if(o&&typeof o=='object')return{t:o.t||'',v:o.v||''}}catch(e){}return{t:s||'',v:''}};
-const packL=(t,v)=>v?JSON.stringify({t,v}):t;
-const CH=768*1024,MAXV=24*1024*1024,vurls={},vext={};
-const ab64=b=>{const u=new Uint8Array(b);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
-const b64ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function upVid(id,f,onP){const n=Math.ceil(f.size/CH);
- for(let i=0;i<n;i++){await rd(`vdata/${id}/c/${i}`,'PUT',ab64(await f.slice(i*CH,(i+1)*CH).arrayBuffer()));onP&&onP(Math.round((i+1)/n*100))}
- await rd(`vdata/${id}/m`,'PUT',{mime:f.type||'video/mp4',n,size:f.size,ext:((f.name||'').split('.').pop()||'mp4').slice(0,5)})}
-const vupHtml=id=>vurls[id]?`<video class="vid" controls playsinline src="${vurls[id]}"></video><a class="lnk" href="${vurls[id]}" download="lesson-${id}.${vext[id]||'mp4'}">تنزيل الفيديو</a>`:`<button class="btn" data-a="pv" data-v="${id}" data-busy="1">▶ تشغيل الفيديو</button>`;
-const vidHtml=u=>{if(!u||!/^https?:\/\//i.test(u))return'';const y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
- if(y)return `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${y[1]}" allowfullscreen loading="lazy" title="video"></iframe></div><a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">فتح الفيديو</a>`;
- if(/\.(mp4|webm|mov)(\?|$)/i.test(u))return `<video class="vid" controls preload="metadata" src="${esc(u)}"></video><a class="lnk" href="${esc(u)}" download target="_blank" rel="noopener">تنزيل الفيديو</a>`;
- return `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">فتح الفيديو</a>`};
-const lessonHtml=(s,id)=>{const o=parseL(s);return `${o.t?`<p>${esc(o.t)}</p>`:''}${o.v=='vdata'?vupHtml(id):vidHtml(o.v)}`};
-const modal=h=>{$('#md').innerHTML='<div class="bk" data-a="cl"></div><div class="mdl">'+h+'</div>';i18n($('#md'));$('#md').hidden=false};
- 
-/* ===== العرض ===== */
-const card=o=>{const st=stats[o.id]||{},j=me?.joined?.[o.id],fi=fids().indexOf(o.id);
-return `<article class="card ${o.rate>0?'paid':''}"><button class="row" data-a="open" data-v="${o.id}"><span><b>${esc(o.title)}</b><small>${o.slot>0?'⭐ مدعومة · ':''}${o.area?esc(o.area)+' · ':''}${fDate(o.date)}</small></span><i class="chip ${o.rate>0?'gold':''}">${o.rate>0?o.rate+' ر.س/س':'بدون مكافأة'}</i></button>`+
-(open==o.id?`<dl class="more"><dt>المنطقة</dt><dd>${esc(o.area)||'—'}</dd><dt>البدء</dt><dd>${fTime(o.time)}</dd><dt>التاريخ</dt><dd>${fDate(o.date)}</dd><dt>تعريف الفرصة</dt><dd>${esc(o.desc)||'—'}</dd><dt>المال</dt><dd>${pay(o.rate)}</dd><dt>الاهتمام</dt><dd>👁 ${st.views||0} زائر · 👥 ${Math.max(0,st.joined||0)} متطوع</dd></dl>`+
-((j||isAdmin)&&insts[o.id]?`<div class="ins"><b>التعليمات والإرشادات</b>${lessonHtml(insts[o.id],o.id)}</div>`:'')+
-(isAdmin?`<div class="ins"><b>${o.slot>0?'⭐ في الواجهة (المركز '+o.slot+')':'ليست في الواجهة'}</b>${isMain()?`<div class="two"><select id="sl-${o.id}">${[0,1,2,3].map(n=>`<option value="${n}" ${(o.slot||0)==n?'selected':''}>${n?'المركز '+n:'خارج الواجهة'}</option>`).join('')}</select><button class="btn" data-a="slot" data-v="${o.id}" data-busy="1">حفظ الموضع</button></div>`:''}<button class="btn" data-a="eo" data-v="${o.id}">✎ تعديل الفرصة</button></div>`+(isMain()?`<div class="ins"><b>المتطوعون (${(vols[o.id]||[]).length})</b>${(vols[o.id]||[]).map((v,i)=>`<div class="log"><span>${i+1}. ${CL[lvl(v)][0]} ${esc(v.name)}<small dir="ltr">${esc(v.email||'')}</small></span><button class="lnk" data-a="ed" data-v="${v.uid}">تعديل</button></div>`).join('')}</div><button class="del" data-a="del" data-v="${o.id}">حذف الفرصة</button>`:'')
-:!S?`<button class="btn" data-a="go" data-v="${o.id}">سجّل الدخول للانضمام</button>`
-:j?`<button class="btn" data-a="bcard" data-v="${o.id}">🪪 بطاقة التطوع (رقم ${j})</button><button class="btn" data-a="go" data-v="${o.id}">ابدأ المؤقت</button>`
-:`<button class="btn" data-a="join" data-v="${o.id}" data-busy="1">انضم إلى الفرصة</button>`):'')+`</article>`};
-const list=()=>{const k=nz(q).split(' ').filter(Boolean),l=rank(opps).filter(o=>(flt=='all'||(flt=='paid')==o.rate>0)&&(!area||o.area==area)&&k.every(w=>nz(o.title+' '+(o.desc||'')+' '+(o.area||'')).includes(w)));return l.length?l.map(card).join(''):'<p class="empty">لا توجد فرص مطابقة حاليًا.</p>'};
-const sl=o=>o.slot>0?o.slot:99,byS=(a,b)=>sl(a)-sl(b)||b.ts-a.ts;
-const rank=l=>[...l].sort(sortBy=='new'?(a,b)=>b.ts-a.ts:sortBy=='pay'?(a,b)=>b.rate-a.rate:sortBy=='date'?(a,b)=>(a.date+a.time).localeCompare(b.date+b.time):byS);
-const feat=()=>{const l=opps.filter(o=>o.slot>0).sort(byS).slice(0,3);return l.length?l.map(card).join(''):'<p class="empty">لا توجد فعاليات مدعومة حاليًا. اضغط «المزيد» لاستعراض كل الفرص.</p>'};
-const lv=()=>showAll||q.trim()||tab=='sort'?list():feat();
-const filters=()=>`<select id="ar" style="margin-bottom:10px"><option value="">كل المناطق</option>${[...new Set(opps.map(o=>o.area).filter(Boolean))].map(a=>`<option ${a==area?'selected':''}>${esc(a)}</option>`).join('')}</select><div class="seg">${[['all','الكل'],['paid','بمكافأة'],['free','بدون مكافأة']].map(([k,t])=>`<button data-a="flt" data-v="${k}" class="${flt==k?'on':''}">${t}</button>`).join('')}</div>`;
-const pwf=()=>`<label>كلمة المرور<span class="pw"><input id="pw" type="password" autocomplete="current-password"><button type="button" data-a="eye">إظهار</button></span></label>`;
-const authView=()=>`<section class="auth"><h1>${brand()}</h1><p>اكتشف الفرص، سجّل وقتك، واحصل على مكافأتك.</p>
-<div class="seg">${[['in','دخول'],['up','حساب جديد'],['ad','إداري']].map(([k,t])=>`<button data-a="mode" data-v="${k}" class="${mode==k?'on':''}">${t}</button>`).join('')}</div>
-${mode=='ad'?`<label>رمز التحقق<input id="code" type="password" autocomplete="off"></label>`:`${mode=='up'?'<label>الاسم<input id="nm" autocomplete="name"></label>':''}<label>البريد الإلكتروني<input id="em" type="email" inputmode="email" dir="ltr" autocomplete="email"></label>${pwf()}`}
-<button class="btn" data-a="auth" data-busy="1">${mode=='ad'?'دخول كإداري':mode=='up'?'إنشاء الحساب':'تسجيل الدخول'}</button>
-${mode=='in'?'<p style="text-align:center"><button class="lnk" data-a="reset" data-busy="1">نسيت كلمة المرور؟</button></p>':''}</section>`;
-const brand=()=>lang=='ar'?'منصة <span>تطوع</span>':'منصة تطوع';
-const MG='<svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" aria-hidden="true"><circle cx="42" cy="42" r="30"/><path d="M64 64l24 24"/></svg>';
-const searchBox=()=>`<input id="q" placeholder="البحث:" value="${esc(q)}">`;
-const moreBtn=()=>`<button id="more" class="more-btn" data-a="more" ${showAll||q.trim()||tab=='sort'?'hidden':''}>${MG}<b>المزيد</b></button>`;
-const head=()=>`<header><button class="hb" data-a="menu" aria-label="القائمة"><i class="bars"></i></button><b class="logo">${brand()}</b></header>`+(isAdmin?'':(tab=='opps'?searchBox():'')+`<nav>${[['opps','الفرص'],['timer','المؤقت']].map(([k,t])=>`<button data-a="tab" data-v="${k}" class="${tab==k?'on':''}">${t}</button>`).join('')}</nav>`);
-const drawer=()=>`<div class="bk" data-a="menu"></div><aside><div class="dph">${idBlock()}</div>
-<button class="mi ${tab=='prof'?'on':''}" data-a="pi">الملف الشخصي</button>
-<button class="mi ${tab=='set'?'on':''}" data-a="so"><i>⚙️</i> الإعدادات</button>
-<div class="rs"><button class="rc ${isAdmin?'':'on'}" data-a="sw" data-v="user"><i>👤</i><small>فرد</small></button><button class="rc ${isAdmin?'on':''}" data-a="sw" data-v="admin"><i>${isAd?'🛡️':'🔒'}</i><small>إداري</small></button></div>
-${isAdmin&&isMain()?'<button class="mi" data-a="addad">＋ إضافة إداري</button><button class="mi" data-a="adm" data-v="edit">✎ تعديل إداري</button><button class="mi" data-a="adm" data-v="del">✖ حذف إداري</button>':''}
-<button class="mi ${['com','mem','chat','inb'].includes(tab)?'on':''}" data-a="com"><i>👥</i> مجتمع</button>
-<button class="mi ${tab=='les'?'on':''}" data-a="les"><i>🏫</i> الدروس</button>
-<div class="ft"><div><b>${COMPANY}</b> ©</div><div><small>المطوّر</small><br>${DEV}</div></div>
-<button class="btn" data-a="out">تسجيل الخروج</button></aside>`;
-const back=()=>`<button class="lnk" data-a="tab" data-v="${isAdmin?'adm':'opps'}">رجوع</button>`;
-const setView=()=>`<section>${back()}<h2><i>⚙️</i> الإعدادات</h2><a class="mi" href="${TG}" target="_blank" rel="noopener">تواصل معنا</a><button class="mi" data-a="chpw" data-busy="1">تغيير كلمة المرور</button><h3>العرض</h3><div class="seg">${[['auto','تلقائي'],['light','فاتح'],['dark','مظلم']].map(([k,t])=>`<button data-a="th" data-v="${k}" class="${theme==k?'on':''}">${t}</button>`).join('')}</div><h3>الخصوصية</h3><div class="seg"><button data-a="vis" data-v="1" class="${me.hide?'':'on'}">ظاهر في المجتمع</button><button data-a="vis" data-v="0" class="${me.hide?'on':''}">مخفي</button></div><h3>اللغة</h3><select id="lgs">${[['ar','العربية'],['en','English'],['en-GB','English (UK)'],['zh','中文'],['ja','日本語']].map(([k,t])=>`<option value="${k}" ${lang==k?'selected':''}>${t}</option>`).join('')}</select><button class="del" data-a="delacc" style="margin-top:18px;width:100%">حذف الحساب نهائيًا</button></section>`;
-const lesView=()=>`<section>${back()}<h2><i>🏫</i> الدروس</h2>${lesH===null?'<p class="empty">جارٍ التحميل...</p>':lesH}</section>`;
-const lvlQ=q=>Math.min(49,Math.floor((q||0)/PER)),lvT=l=>(lang=='ar'?cname(l)+' · ':'')+'المستوى '+(l+1)+' / 50';
-const avm=p=>p.p?`<img class="ph" src="${p.p}" alt="">`:`<span class="ph">${esc((p.n||'?')[0])}</span>`;
-const memRow=m=>{const l=lvlQ(m.q);return `<button class="mi mrow" data-a="mem" data-v="${m.u}"><span class="avw">${avm(m)}${bdg(l,22)}</span><span><b>${esc(m.n)}</b><small>${lvT(l)}</small></span></button>`};
-const clist=()=>{const k=nz(cq),l=(comL||[]).filter(m=>nz(m.n).includes(k));return l.length?l.map(memRow).join(''):'<p class="empty">لا يوجد أعضاء بعد.</p>'};
-const comView=()=>`<section>${back()}<h2><i>👥</i> مجتمع</h2><button class="mi" data-a="inb"><i>💬</i> رسائلي</button><input id="cq" placeholder="ابحث عن عضو..." value="${esc(cq)}" style="margin-top:10px"><div id="cmem" style="margin-top:12px">${comL===null?'<p class="empty">جارٍ التحميل...</p>':clist()}</div></section>`;
-const memView=()=>{const m=(comL||[]).find(x=>x.u==comSel);if(!m)return `<section><button class="lnk" data-a="tab" data-v="com">رجوع</button></section>`;const l=lvlQ(m.q);
- return `<section><button class="lnk" data-a="tab" data-v="com">رجوع</button><div class="pf"><div class="avw">${avm(m)}${bdg(l,30)}</div><span><b>${esc(m.n)}</b><small>${lvT(l)}</small></span></div>${m.b?`<p>${esc(m.b)}</p>`:''}<div class="stats"><div><b>${m.q||0}</b><small>فرص محتسبة</small></div><div><b>${m.s||0}</b><small>جلسات</small></div><div><b>${m.h||0}</b><small>ساعة</small></div></div><button class="btn" data-a="chat" data-v="${m.u}" data-f="mem"><i>💬</i> مراسلة</button><h2>الإنجازات</h2><div class="cg">${CL.map((x,i)=>`<span class="bdg t${i/5|0} ${i>l?'lk':''}" style="--s:46px" title="${esc(cname(i))}">${x[0]}</span>`).join('')}</div></section>`};
-const msgHtml=()=>msgs.length?msgs.map(m=>`<div class="mg ${m.f==S.uid?'me':''}">${esc(m.x)}<small>${new Date(m.t).toLocaleTimeString(LC(),{hour:'numeric',minute:'2-digit'})}</small></div>`).join(''):'<p class="empty">ابدأ المحادثة بأول رسالة.</p>';
-const chatView=()=>`<section><button class="lnk" data-a="${chatFrom=='inb'?'inb':'tab'}" ${chatFrom=='inb'?'':'data-v="mem"'}>رجوع</button><h2>${esc(chatN)}</h2><div id="msgs" class="msgs">${msgHtml()}</div><div class="snd"><input id="mx" maxlength="500" placeholder="اكتب رسالة..."><button class="btn" data-a="snd">إرسال</button></div></section>`;
-const inbView=()=>`<section><button class="lnk" data-a="tab" data-v="com">رجوع</button><h2><i>💬</i> رسائلي</h2>${inbox===null?'<p class="empty">جارٍ التحميل...</p>':inbox.length?inbox.map(m=>`<button class="mi mrow" data-a="chat" data-v="${m.u}" data-f="inb"><span><b>${m.r?'● ':''}${esc(m.n||'')}</b><small>${esc(m.x||'')}</small></span></button>`).join(''):'<p class="empty">لا توجد رسائل بعد.</p>'}</section>`;
-async function loadChat(){if(tab!='chat'||!chatW)return;const o=await rd('dm/'+pid(chatW)).catch(()=>null)||{},l=Object.values(o).sort((a,b)=>a.t-b.t),j=JSON.stringify(l);
- if(j!==lastM){lastM=j;msgs=l;const b=$('#msgs');if(b){b.innerHTML=msgHtml();b.scrollTop=b.scrollHeight}}}
-const sortSel=()=>`<select id="so">${[['rank','الأنسب'],['new','الأحدث'],['pay','الأعلى مكافأة'],['date','الأقرب موعدًا']].map(([k,t])=>`<option value="${k}" ${sortBy==k?'selected':''}>${t}</option>`).join('')}</select>`;
-const oppsView=()=>`<section>${showAll?filters()+sortSel():''}<div id="list" ${showAll?'style="margin-top:12px"':''}>${lv()}</div>${moreBtn()}${showAll&&!q.trim()?'<button class="lnk" data-a="less">عرض أقل</button>':''}</section>`;
-function timerView(){const r=me.run;sel=r?r.oid:(opps.some(x=>x.id==sel)?sel:opps[0]?.id);
-return `<section class="timer"><label>الفرصة<select id="sel" ${r?'disabled':''}>${r&&!opps.some(x=>x.id==r.oid)?`<option>${esc(r.title)}</option>`:''}${opps.map(o=>`<option value="${o.id}" ${o.id==sel?'selected':''}>${esc(o.title)}</option>`).join('')}</select></label>
-<button class="dial ${r?'on':''}" data-a="tog"><span id="clk">00:00:00</span><small>${r?'اضغط للإيقاف':'اضغط للبدء'}</small></button>
-<p class="qh" id="qh"></p><div class="stats"><div><b id="tot">00:00:00</b><small>إجمالي وقتك</small></div><div><b id="ern">0</b><small>ر.س مكافآت</small></div><div><b>${sessN(me)}</b><small>جلسات</small></div></div></section>`}
-const av=()=>me.photo?`<img class="ph" src="${me.photo}" alt="">`:`<span class="ph">${esc((me.name||'?')[0])}</span>`;
-const profView=()=>`<section><button class="lnk" data-a="tab" data-v="${isAdmin?'adm':'opps'}">رجوع</button><div class="pf">${idBlock()}<label class="btn up">تغيير الصورة<input id="ph" type="file" accept="image/*" hidden></label></div>
-<label>البريد الإلكتروني<input value="${esc(S.email)}" dir="ltr" disabled></label>
-<label>المعرّف<input value="${esc(S.uid)}" dir="ltr" disabled></label>
-<label>الاسم<input id="pn" value="${esc(me.name)}"></label>
-<label>نبذة تعريفية<textarea id="pb" rows="3" placeholder="اكتب عن اهتماماتك ومهاراتك">${esc(me.bio)}</textarea></label>
-<label>ساعات تطوع سابقة (تُجمع مع وقت المؤقت)<input id="pp" type="number" min="0" step="0.5" inputmode="decimal" value="${me.prior/60}"></label>
-<button class="btn" data-a="save" data-busy="1">حفظ الملف الشخصي</button>
-<div class="stats"><div><b id="tot">00:00:00</b><small>إجمالي الوقت</small></div><div><b id="ern">0</b><small>ر.س مكافآت</small></div><div><b>${sessN(me)}</b><small>جلسات</small></div></div>
-${clSec()}
-<h2>سجل التطوع</h2>${me.logs.length?me.logs.slice(0,20).map(l=>`<div class="log"><span>${esc(l.title)}<small>${new Date(l.at).toLocaleDateString(LC())}</small></span><span style="direction:ltr">${hms(l.ms)}<small>${(l.ms/36e5*l.rate).toFixed(2)} ر.س</small></span></div>`).join(''):'<p class="empty">لم تسجل أي جلسة بعد. ابدأ المؤقت من تبويب المؤقت.</p>'}</section>`;
-const adminView=()=>`<section>${isMain()?`<button class="btn" data-a="csv" data-busy="1">⬇ تنزيل بيانات المتطوعين (إكسل / Access)</button><h2>إضافة فرصة</h2><label>اسم الفرصة<input id="t"></label><label>منطقة الفرصة (المدينة أو الحي)<input id="ac"></label>
-<div class="two"><label>التاريخ<input id="d" type="date"></label><label>وقت البدء<input id="h" type="time"></label></div>
-<label>المكافأة (ريال للساعة، 0 = بدون مكافأة)<input id="r" type="number" min="0" value="0" inputmode="decimal"></label>
-<label>موضع في الواجهة الرئيسية (اختياري)<select id="sl0"><option value="0">خارج الواجهة (تظهر في «المزيد» والبحث)</option><option value="1">المركز 1</option><option value="2">المركز 2</option><option value="3">المركز 3</option></select></label>
-<label>تعريف الفرصة<textarea id="ds" rows="3"></textarea></label>
-<label>التعليمات والإرشادات (تظهر للمتطوع بعد انضمامه فقط)<textarea id="in" rows="3"></textarea></label>
-<label>فيديو الدرس (اختياري، حتى 24 ميجابايت)<input id="vf" type="file" accept="video/*"></label>
-<button class="btn" data-a="add" data-busy="1">نشر الفرصة</button>`:''}
-<h2>الفرص الحالية (${opps.length})</h2>${opps.length?opps.map(card).join(''):'<p class="empty">لا توجد فرص بعد.</p>'}</section>`;
-function render(){render0();i18n($('#app'));i18n($('#dw'))}
-function render0(){clearInterval(tick);const a=$('#app'),dw=$('#dw');
- if(!READY){a.innerHTML='<section class="auth"><h1>منصة تطوع</h1><p class="empty">أكمل إعداد Firebase في أعلى ملف index.html (التفاصيل في README).</p></section>';return}
- if(S&&!me){a.innerHTML='<p class="empty">جارٍ التحميل...</p>';return}
- if(!S){dw.hidden=true;dw.innerHTML='';a.innerHTML=authView()+'<h2>الفرص المتاحة</h2>'+searchBox()+`<div id="list">${lv()}</div>`+moreBtn();return}
- a.innerHTML=head()+(tab=='prof'?profView():tab=='set'?setView():tab=='com'?comView():tab=='mem'?memView():tab=='chat'?chatView():tab=='inb'?inbView():tab=='les'?lesView():isAdmin?adminView():({opps:oppsView,timer:timerView}[tab]||oppsView)());dw.innerHTML=drawer();
- tick=setInterval(upd,1000);upd()}
-function upd(){if(!me)return;const r=me.run,e=r?Date.now()-r.t:0,c=$('#clk'),t=$('#tot'),n=$('#ern');
- if(c)c.textContent=hms(e);if(t)t.textContent=hms(totMs(me)+e);if(n)n.textContent=(earn(me)+(r?e/36e5*r.rate:0)).toFixed(2);
- const h=$('#qh');if(h){const dn=r&&qk(me)[kk(r.oid)];h.textContent=tr(!r?'تُحتسب الجلسة للتصنيف بعد 30 دقيقة وبفرصة مختلفة':dn?'هذه الفرصة محتسبة سابقًا':e>=MIN?'✓ ستُحتسب للتصنيف':'متبقٍ لتُحتسب للتصنيف')+(r&&!dn&&e<MIN?' '+Math.ceil((MIN-e)/6e4)+' '+tr('دقيقة'):'')}}
- 
-/* ===== الإجراءات ===== */
-const A={
-mode(v){mode=v;render()},tab(v){tab=v;$('#dw').hidden=true;render()},flt(v){flt=v;render()},
-async open(v){open=open==v?null:v;render();if(!open)return;
- if(isAdmin){if(isMain())loadVol(v);ldInst(v)}else{if(!seen[v]){seen[v]=1;LS.s('seen',seen);inc(v,'views',1)}if(me?.joined?.[v])ldInst(v)}},
-menu(){$('#dw').hidden=!$('#dw').hidden},cl2(v){clSel=+v;render()},
-async com(){tab='com';$('#dw').hidden=true;comL=null;render();const o=await rd('pub')||{};comL=Object.entries(o).filter(([u,p])=>p.v!==0&&u!=S.uid).map(([u,p])=>({u,...p})).sort((a,b)=>(b.q||0)-(a.q||0)||String(a.n).localeCompare(String(b.n)));render()},
-mem(v){comSel=v;tab='mem';render()},
-async chat(v,b){chatW=v;chatFrom=b?.dataset.f||'mem';chatN=(comL||[]).find(x=>x.u==v)?.n||(inbox||[]).find(x=>x.u==v)?.n||'';tab='chat';msgs=[];lastM='';render();await loadChat();rd(`inbox/${S.uid}/${v}/r`,'PUT',0).catch(()=>{})},
-async snd(){const x=$('#mx').value.trim();if(!x||!chatW)return;const t=Date.now(),id=t.toString(36)+Math.random().toString(36).slice(2,5);$('#mx').value='';
- await rd(`dm/${pid(chatW)}/${id}`,'PUT',{f:S.uid,x:x.slice(0,500),t});
- rd(`inbox/${chatW}/${S.uid}`,'PUT',{n:me.name,x:x.slice(0,60),t,r:1}).catch(()=>{});rd(`inbox/${S.uid}/${chatW}`,'PUT',{n:chatN,x:x.slice(0,60),t,r:0}).catch(()=>{});await loadChat()},
-async inb(){tab='inb';inbox=null;render();const o=await rd('inbox/'+S.uid)||{};inbox=Object.entries(o).map(([u,v])=>({...v,u})).sort((a,b)=>b.t-a.t);render()},
-async vis(v){me.hide=v=='0';await save();render();toast(me.hide?'أُخفي ملفك من المجتمع':'ملفك ظاهر في المجتمع')},
-pi(){tab='prof';$('#dw').hidden=true;render()},
-async slot(v){if(!isMain())return;const n=+$('#sl-'+v).value,o=opps.find(x=>x.id==v),cur=o.slot||0,o2=n?opps.find(x=>x.slot==n&&x.id!=v):null;
- if(o2)await rd(`opps/${o2.id}/slot`,'PUT',cur);await rd(`opps/${v}/slot`,'PUT',n);last='';await pull();toast(n?'تم وضع الفرصة في المركز '+n:'أُخرجت الفرصة من الواجهة')},
-async eo(v){const o=opps.find(x=>x.id==v);if(!o)return;const m=isMain(),t=m?(insts[v]??(insts[v]=await rd('inst/'+v).catch(()=>'')||'')):'';
- modal(`<b>تعديل الفرصة</b>${m?`<label>اسم الفرصة<input id="e1" value="${esc(o.title)}"></label><label>منطقة الفرصة<input id="e2" value="${esc(o.area||'')}"></label>`:''}<div class="two"><label>التاريخ<input id="e3" type="date" value="${esc(o.date)}"></label><label>وقت البدء<input id="e4" type="time" value="${esc(o.time)}"></label></div><label>المكافأة (ريال/ساعة)<input id="e5" type="number" min="0" value="${o.rate}"></label><label>تعريف الفرصة<textarea id="e7" rows="3">${esc(o.desc||'')}</textarea></label>${m?`<label>التعليمات والإرشادات<textarea id="e8" rows="3">${esc(parseL(t).t)}</textarea></label><label>فيديو الدرس ${parseL(t).v?'(يوجد فيديو، اختر ملفًا جديدًا لاستبداله)':'(اختياري، حتى 24 ميجابايت)'}<input id="vf" type="file" accept="video/*"></label>${parseL(t).v?'<label><input id="vrm" type="checkbox" style="width:auto;display:inline"> حذف الفيديو الحالي</label>':''}`:'<small>صلاحيتك تشمل التاريخ والوقت والمكافأة والوصف فقط.</small>'}<button class="btn" data-a="eos" data-v="${v}" data-busy="1">حفظ التعديلات</button><button class="lnk" data-a="cl">إلغاء</button>`)},
-async eos(v){const m=isMain(),g=i=>$('#'+i).value;
- if(m){if(!g('e1').trim())return toast('أدخل اسم الفرصة');const vf=$('#vf')?.files?.[0];if(vf&&vf.size>MAXV)return toast('حجم الفيديو أكبر من 24 ميجابايت، اضغطه ثم أعد المحاولة');
-  await rd('opps/'+v,'PATCH',{title:g('e1').trim(),area:g('e2').trim(),date:g('e3'),time:g('e4'),rate:Math.max(0,+g('e5')||0),desc:g('e7').trim()});
-  let nv=parseL(insts[v]||'').v;if($('#vrm')?.checked){await rd('vdata/'+v,'DELETE');nv=''}
-   if(vf){await rd('vdata/'+v,'DELETE');await upVid(v,vf,p=>toast('جارٍ رفع الفيديو '+p+'%'));nv='vdata';delete vurls[v]}
-   const i=packL(g('e8').trim(),nv);insts[v]=i;await rd('inst/'+v,'PUT',i)}
- else{await rd(`opps/${v}/date`,'PUT',g('e3'));await rd(`opps/${v}/time`,'PUT',g('e4'));await rd(`opps/${v}/rate`,'PUT',Math.max(0,+g('e5')||0));await rd(`opps/${v}/desc`,'PUT',g('e7').trim())}
- $('#md').hidden=true;last='';await pull();toast('تم حفظ التعديلات')},
-async adm(v){$('#dw').hidden=true;const l=await admList();
- modal(`<b>${v=='del'?'حذف إداري':'تعديل إداري'}</b><small>الإداري الرئيسي: ${esc(CFG.adminEmail)} 🔒</small>`+(l.length?l.map(x=>`<button class="mi" data-a="${v=='del'?'dela':'eda'}" data-v="${x.uid}" dir="ltr">${esc(x.email)}</button>`).join(''):'<p class="empty">لا يوجد إداريون مضافون بعد.</p>')+'<button class="lnk" data-a="cl">إغلاق</button>')},
-async dela(uid,b){
- if(b.dataset.s!='1'){b.dataset.s='1';b.dataset.t=b.textContent;b.textContent='اضغط مرة أخرى للحذف';setTimeout(()=>{if(b.isConnected){b.dataset.s='';b.textContent=b.dataset.t}},3000);return}
- await admSave((await admList()).filter(x=>x.uid!=uid));await rd('admins/'+uid,'DELETE');A.adm('del');toast('تم حذف الإداري، وأصبح حسابه عاديًا')},
-async eda(uid){const x=(await admList()).find(y=>y.uid==uid);
- modal(`<b>تعديل الإداري</b><p dir="ltr">${esc(x.email)}</p><label>كلمة المرور الحالية للإداري<input id="ac0" type="password"></label><label>البريد الجديد (اختياري)<input id="ac1" type="email" dir="ltr"></label><label>كلمة المرور الجديدة (اختياري)<input id="ac2" type="password"></label><button class="btn" data-a="edas" data-v="${uid}" data-busy="1">حفظ</button><button class="lnk" data-a="rsa" data-v="${esc(x.email)}" data-busy="1">نسي كلمة المرور؟ أرسل رابط إعادة التعيين</button><button class="lnk" data-a="cl">إلغاء</button>`)},
-async edas(uid){const l=await admList(),x=l.find(y=>y.uid==uid),ne=$('#ac1').value.trim().toLowerCase(),np=$('#ac2').value;if(!ne&&!np)return toast('أدخل بريدًا أو كلمة مرور جديدة');
- const r=await au('signInWithPassword',{email:x.email,password:$('#ac0').value,returnSecureToken:true}),b={idToken:r.idToken,returnSecureToken:false};if(ne)b.email=ne;if(np)b.password=np;await au('update',b);
- if(ne){x.email=ne;await admSave(l);await rd('admins/'+uid,'PUT',{email:ne});await rd('users/'+uid,'PATCH',{email:ne})}
- $('#md').hidden=true;toast('تم تعديل بيانات الإداري')},
-async rsa(em){await au('sendOobCode',{requestType:'PASSWORD_RESET',email:em});toast('أُرسل رابط إعادة التعيين إلى '+em)},
-more(){showAll=true;render()},less(){showAll=false;render()},
-async les(){tab='les';$('#dw').hidden=true;lesH=null;render();const ids=isAdmin?opps.map(o=>o.id):Object.keys(me.joined);
- const rows=await Promise.all(ids.map(async id=>{const o=opps.find(x=>x.id==id);if(!o)return'';const t=insts[id]??(insts[id]=await rd('inst/'+id).catch(()=>'')||'');return t?`<div class="ins"><b>${esc(o.title)}</b>${lessonHtml(t,id)}</div>`:''}));
- lesH=rows.join('')||'<p class="empty">لا توجد دروس بعد. انضم إلى فرصة لتظهر تعليماتها هنا.</p>';render()},
-so(){tab='set';$('#dw').hidden=true;render()},lg(v){lang=v;LS.s('lg',v);setLg();render()},
-cl(){$('#md').hidden=true},
-eye(v,b){const p=$('#pw');p.type=p.type=='password'?'text':'password';b.textContent=tr(p.type=='password'?'إظهار':'إخفاء')},
-sw(v){if(!isAd)return toast('🔒 الصلاحية الإدارية غير متاحة لحسابك');isAdmin=v=='admin';tab=isAdmin?'adm':'opps';open=null;$('#dw').hidden=true;render()},
-th(v){theme=v;LS.s('th',v);setTh();render()},
-go(v){if(!S){toast('سجّل الدخول أولًا');scrollTo({top:0,behavior:'smooth'});return}sel=v;tab='timer';render()},
-out(){S=null;me=null;isAdmin=isAd=false;LS.s('s',null);mode='in';tab='opps';$('#md').hidden=true;render();scrollTo(0,0);toast('تم تسجيل الخروج')},
-async auth(){
- let em=CFG.adminEmail,pw,nm;
- if(mode=='ad')pw=$('#code').value;
- else{em=$('#em').value.trim().toLowerCase();pw=$('#pw').value;if(!/^\S+@\S+\.\S+$/.test(em))return toast('أدخل بريدًا إلكترونيًا صحيحًا');
-  if(mode=='up'&&!(nm=$('#nm').value.trim()))return toast('أدخل اسمك')}
- try{const r=await au(mode=='up'?'signUp':'signInWithPassword',{email:em,password:pw,returnSecureToken:true});
-  S={uid:r.localId,email:r.email,rt:r.refreshToken,idt:r.idToken,exp:Date.now()+ +r.expiresIn*1e3};
-  if(mode=='up')await rd('users/'+S.uid,'PUT',{name:nm,bio:'',prior:0,email:em});
-  await enter()}
- catch(e){S=null;if(/EMAIL_EXISTS/.test(e.message)){mode='in';render();return toast('هذا الحساب موجود بالفعل، سجّل الدخول من هنا')}
-  toast(mode=='ad'&&/INVALID|PASSWORD|EMAIL_NOT/.test(e.message)?'رمز التحقق غير صحيح':msg(e))}},
-async pv(id,b){const m=await rd(`vdata/${id}/m`);if(!m)return toast('لا يوجد فيديو لهذا الدرس');const ps=[];
- for(let i=0;i<m.n;i++){b.textContent=Math.round(i/m.n*100)+'%';ps.push(b64ab(await rd(`vdata/${id}/c/${i}`)))}
- vurls[id]=URL.createObjectURL(new Blob(ps,{type:m.mime||'video/mp4'}));vext[id]=m.ext||'mp4';render()},
-async csv(){const p=await rd('pub')||{},rows=[['الاسم','البريد الإلكتروني','ساعات التطوع']];
- for(const id of Object.keys(p)){const u=await rd('users/'+id).catch(()=>null);if(u)rows.push([u.name||'',u.email||'',Math.round(totMs({prior:u.prior||0,tot:u.tot,logs:u.logs||[]})/36e4)/10])}
- const t='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n'),a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='volunteers.csv';a.click();toast('تم تنزيل ملف المتطوعين ('+(rows.length-1)+')')},
-async chpw(){await au('sendOobCode',{requestType:'PASSWORD_RESET',email:S.email});toast('أرسلنا رابط تغيير كلمة المرور إلى بريدك، تفقد الرسائل غير المرغوبة أيضًا')},
-async reset(){const em=$('#em').value.trim();if(!em)return toast('اكتب بريدك الإلكتروني أولًا');await au('sendOobCode',{requestType:'PASSWORD_RESET',email:em});toast('أرسلنا رابط استعادة كلمة المرور إلى بريدك')},
-async tog(){
- if(me.run){const r=me.run,ms=Date.now()-r.t,l0=lvl(me),q=qk(me),k=kk(r.oid);let note='';if(ms>=MIN){if(q[k])note=' (فرصة محتسبة سابقًا)';else q[k]=1}else note=' (أقل من 30 دقيقة، لا تُحتسب للتصنيف)';me.qual={...q};me.tot=(me.tot??me.logs.reduce((s,l)=>s+l.ms,0))+ms;me.ern=(me.ern??earn(me))+ms/36e5*r.rate;me.sess=sessN(me)+1;me.logs.unshift({oid:r.oid,title:r.title,ms,rate:r.rate,at:Date.now()});me.logs=me.logs.slice(0,200);me.run=null;const l1=lvl(me);toast(l1>l0?'🎉 تصنيف جديد: '+CL[l1][0]+' '+cname(l1):'تم تسجيل '+hms(ms)+note)}
- else{const o=opps.find(x=>x.id==sel);if(!o)return toast('لا توجد فرصة لبدء المؤقت');me.run={oid:o.id,t:Date.now(),title:o.title,rate:o.rate};toast('بدأ احتساب الوقت')}
- render();await save()},
-async save(){me.name=$('#pn').value.trim()||me.name;me.bio=$('#pb').value;me.prior=Math.max(0,+$('#pp').value||0)*60;await save();render();toast('تم حفظ الملف الشخصي')},
-async join(v){if(me.joined[v])return;const ts=Date.now();await rd(`joins/${v}/${S.uid}`,'PUT',ts);
- const j=await rd('joins/'+v)||{},n=Object.entries(j).filter(([u,t])=>t<ts||(t==ts&&u<=S.uid)).length;
- me.joined[v]=n;await save();inc(v,'joined',1);await ldInst(v);last='';pull();toast('تم انضمامك! رقمك التسلسلي '+n)},
-async bcard(v){const o=opps.find(x=>x.id==v),n=me.joined[v],F='"IBM Plex Sans Arabic",Tahoma,sans-serif';try{await document.fonts.load('700 40px "IBM Plex Sans Arabic"')}catch(e){}
- const c=document.createElement('canvas');c.width=900;c.height=520;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,900,520);g.addColorStop(0,'#066349');g.addColorStop(1,'#0b8a68');x.fillStyle=g;x.fillRect(0,0,900,520);
- x.fillStyle='#fff';x.direction='rtl';x.textAlign='right';x.font='700 46px '+F;x.fillText(me.name,860,95);x.globalAlpha=.9;x.font='400 32px '+F;x.fillText(o?.title||'',860,150);x.globalAlpha=1;
- x.textAlign='center';x.font='700 200px '+F;x.fillText(n,450,360);x.font='400 28px '+F;x.fillText('رقم المتطوع في الفرصة',450,415);x.font='700 24px '+F;x.fillText('منصة تطوع',450,485);
- const u=c.toDataURL('image/png');modal(`<img src="${u}" style="width:100%;border-radius:12px" alt=""><a class="btn" style="display:block;text-align:center;text-decoration:none" download="بطاقة-تطوع.png" href="${u}">تنزيل البطاقة كصورة</a><button class="lnk" data-a="cl">إغلاق</button>`)},
-addad(){$('#dw').hidden=true;modal('<b>إضافة إداري جديد</b><label>البريد الإلكتروني<input id="ae" type="email" dir="ltr"></label><label>كلمة المرور (6 خانات فأكثر)<input id="ap" type="password"></label><button class="btn" data-a="mkad" data-busy="1">إضافة</button><button class="lnk" data-a="cl">إلغاء</button>')},
-async mkad(){const em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value;if(!/^\S+@\S+\.\S+$/.test(em))return toast('أدخل بريدًا صحيحًا');let uid;
- try{const r=await au('signUp',{email:em,password:pw,returnSecureToken:false});uid=r.localId;await rd('users/'+uid,'PUT',{name:em.split('@')[0],email:em})}
- catch(e){if(!/EMAIL_EXISTS/.test(e.message))throw e;
-  try{uid=(await au('signInWithPassword',{email:em,password:pw,returnSecureToken:false})).localId}
-  catch(x){await au('sendOobCode',{requestType:'PASSWORD_RESET',email:em});return toast('البريد مسجّل بكلمة مرور مختلفة. أرسلنا لصاحبه رابطًا ليعيّن كلمة المرور الجديدة، ثم أعد إضافته بها هنا')}}
- await rd('admins/'+uid,'PUT',{email:em});{const l=await admList();if(!l.some(x=>x.uid==uid)){l.push({uid,email:em});await admSave(l)}}$('#md').hidden=true;toast('الحساب أصبح إداريًا: '+em)},
-delacc(){$('#dw').hidden=true;modal('<b>حذف الحساب نهائيًا</b><p>سيُحذف حسابك وملفك الشخصي وسجل تطوعك، ولا يمكن التراجع. ستبدأ من الصفر بحساب جديد.</p><button class="del" data-a="del2" data-busy="1">نعم، احذف حسابي</button><button class="lnk" data-a="cl">تراجع</button>')},
-async del2(){if(S.email.toLowerCase()==CFG.adminEmail.toLowerCase())return toast('لا يمكن حذف حساب الإداري الرئيسي');
- try{await au('delete',{idToken:await tok()})}catch(e){return toast('لأسباب أمنية: سجّل الخروج ثم ادخل من جديد وأعد المحاولة')}
- await Promise.all([...Object.keys(me.joined).flatMap(id=>[rd(`joins/${id}/${S.uid}`,'DELETE').catch(()=>{}),inc(id,'joined',-1)]),rd('users/'+S.uid,'DELETE').catch(()=>{}),rd('pub/'+S.uid,'DELETE').catch(()=>{}),rd('inbox/'+S.uid,'DELETE').catch(()=>{})]);
- A.out();toast('تم حذف حسابك نهائيًا')},
-async add(){if(!isMain())return toast('هذه الصلاحية للإداري الرئيسي فقط');const t=$('#t').value.trim(),d=$('#d').value,h=$('#h').value;
- if(!t||!d||!h)return toast('أدخل الاسم والتاريخ ووقت البدء');const vf0=$('#vf')?.files?.[0];if(vf0&&vf0.size>MAXV)return toast('حجم الفيديو أكبر من 24 ميجابايت، اضغطه ثم أعد المحاولة');const id=Date.now().toString(36),ins=$('#in').value.trim(),sn=+$('#sl0').value||0,oc=sn?opps.find(x=>x.slot==sn):null;if(oc)await rd('opps/'+oc.id+'/slot','PUT',0);
- await rd('opps/'+id,'PUT',{title:t,area:$('#ac').value.trim(),date:d,time:h,rate:Math.max(0,+$('#r').value||0),desc:$('#ds').value.trim(),slot:sn,ts:Date.now()});
- if(vf0)await upVid(id,vf0,p=>toast('جارٍ رفع الفيديو '+p+'%'));if(ins||vf0)await rd('inst/'+id,'PUT',packL(ins,vf0?'vdata':''));last='';await pull();toast('تم نشر الفرصة، وتظهر الآن للجميع')},
-async ed(uid){const v=(vols[open]||[]).find(x=>x.uid==uid),nm=prompt('اسم المتطوع',v.name);if(nm===null)return;const em=prompt('البريد الإلكتروني',v.email||'');if(em===null)return;
- await rd('users/'+uid,'PATCH',{name:nm.trim()||v.name,email:em.trim()});await loadVol(open);toast('تم تعديل بيانات المتطوع')},
-async del(v,b){if(!isMain())return toast('هذه الصلاحية للإداري الرئيسي فقط');
- if(b.dataset.s!='1'){b.dataset.s='1';b.textContent='تأكيد الحذف';setTimeout(()=>{if(b.isConnected){b.dataset.s='';b.textContent='حذف الفرصة'}},3000);return}
- await rd('opps/'+v,'DELETE');['joins','stats','inst','vdata'].forEach(k=>rd(k+'/'+v,'DELETE').catch(()=>{}));open=null;last='';await pull();toast('تم حذف الفرصة مع بياناتها المؤقتة')}
-};
-document.addEventListener('click',async e=>{
- if(!e.target.closest('.who')){const m=$('#menu');if(m)m.hidden=true}
- const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
- const t=b.textContent;if(b.dataset.busy){b.disabled=true;b.textContent=tr('جارٍ التنفيذ...')}
- try{await A[b.dataset.a]?.(b.dataset.v,b)}catch(x){toast(msg(x))}
- finally{if(b.isConnected&&b.dataset.busy){b.disabled=false;b.textContent=t}}});
-document.addEventListener('input',e=>{if(e.target.id=='cq'){cq=e.target.value;$('#cmem').innerHTML=clist()}
- if(e.target.id=='q'){q=e.target.value;$('#list').innerHTML=lv();const m=$('#more');if(m)m.hidden=!!(showAll||q.trim()||tab=='sort')}});
-document.addEventListener('change',e=>{if(e.target.id=='sel')sel=e.target.value});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='mx')A.snd();if(e.key=='Enter'&&['em','pw','code','nm'].includes(e.target.id))$('[data-a=auth]').click()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
- 
-document.addEventListener('change',e=>{
- if(e.target.id=='lgs')A.lg(e.target.value);
- if(e.target.id=='so'){sortBy=e.target.value;$('#list').innerHTML=list()}
- if(e.target.id=='ar'){area=e.target.value;$('#list').innerHTML=list()}
- if(e.target.id=='ph'){const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);me.photo=c.toDataURL('image/jpeg',.75);save();render();toast('تم تحديث الصورة')};im.src=URL.createObjectURL(f)}});
-render();
-if(READY){pull();setInterval(pull,4000);setInterval(loadChat,3000);if(S)enter().catch(()=>{S=null;LS.s('s',null);render()})}
-</script>
+<body class="min-h-screen flex flex-col bg-batoota-cream text-batoota-dark selection:bg-batoota-gold selection:text-white">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-batoota-dark text-batoota-cream shadow-lg border-b border-batoota-karak/30">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Logo & Name -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-batoota-gold to-batoota-karak flex items-center justify-center shadow-md shrink-0">
+                    <!-- Custom Tea Cup SVG -->
+                    <svg class="w-7 h-7 text-batoota-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                        <line x1="6" y1="2" x2="6" y2="4"/>
+                        <line x1="10" y1="2" x2="10" y2="4"/>
+                        <line x1="14" y1="2" x2="14" y2="4"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-batoota-gold">بطوطة</h1>
+                        <span id="connection-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-900/60 text-amber-200 border border-amber-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+                            جاري الاتصال...
+                        </span>
+                    </div>
+                    <p class="text-xs text-batoota-sand/80">شاي كرك • شاي حليب • بليلة</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher Buttons -->
+            <div class="flex items-center bg-batoota-brown/50 p-1 rounded-2xl border border-batoota-karak/30">
+                <button id="btn-switch-customer" onclick="switchView('customer')" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-batoota-gold text-batoota-dark shadow">
+                    منيو الزبون
+                </button>
+                <button id="btn-switch-merchant" onclick="requestMerchantAccess()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-batoota-sand hover:text-white flex items-center gap-1.5">
+                    <span>لوحة التاجر</span>
+                    <span id="pending-orders-badge" class="hidden px-1.5 py-0.2 bg-red-600 text-white text-[11px] rounded-full font-extrabold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================== -->
+        <!-- 1. CUSTOMER VIEW (QR MENU & ORDERING)      -->
+        <!-- ========================================== -->
+        <section id="view-customer" class="space-y-6">
+            
+            <!-- Welcome Banner & Table Detection -->
+            <div class="bg-gradient-to-l from-batoota-brown to-batoota-dark rounded-3xl p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-batoota-gold/20 text-batoota-gold text-xs font-bold mb-2 border border-batoota-gold/30">
+                            أهلاً بك في بطوطة ☕
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold">اطلب مباشرة من طاولتك</h2>
+                        <p class="text-sm text-batoota-sand/90 mt-1">اختر مشروبك المفضل وسنقوم بتحضيره طازجاً لك فوراً</p>
+                    </div>
+                    <div id="table-pill" class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-3 text-center shrink-0">
+                        <span class="block text-xs text-batoota-sand/80">موقع الطلب</span>
+                        <span id="display-table-number" class="text-lg font-extrabold text-batoota-gold">طلب عام / سفري</span>
+                    </div>
+                </div>
+                <!-- Decorative circle -->
+                <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-batoota-gold/10 pointer-events-none"></div>
+            </div>
+
+            <!-- Live Active Order Tracker (Shown after customer submits an order) -->
+            <div id="active-order-card" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-batoota-gold transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-batoota-sand">
+                    <div>
+                        <span class="text-xs font-bold text-batoota-karak">تتبع حالة طلبك المباشر</span>
+                        <h3 class="text-lg font-extrabold text-batoota-dark flex items-center gap-2">
+                            <span>رقم الطلب:</span>
+                            <span id="track-order-code" class="px-2.5 py-0.5 rounded-xl bg-batoota-sand text-batoota-brown font-mono text-base">#---</span>
+                        </h3>
+                    </div>
+                    <button onclick="dismissActiveOrder()" class="text-xs text-gray-500 hover:text-batoota-dark underline px-2 py-1">
+                        إغلاق التتبع / طلب جديد
+                    </button>
+                </div>
+
+                <!-- Stepper Progress -->
+                <div class="py-5">
+                    <div class="grid grid-cols-3 gap-2 text-center relative">
+                        <!-- Step 1: جديد -->
+                        <div id="step-new" class="flex flex-col items-center gap-2">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-batoota-gold text-batoota-dark shadow">1</div>
+                            <span class="text-xs sm:text-sm font-bold text-batoota-dark">تم استلام الطلب</span>
+                        </div>
+                        <!-- Step 2: قيد التحضير -->
+                        <div id="step-preparing" class="flex flex-col items-center gap-2 opacity-40">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-batoota-sand text-batoota-brown">2</div>
+                            <span class="text-xs sm:text-sm font-bold text-batoota-dark">قيد التحضير</span>
+                        </div>
+                        <!-- Step 3: مكتمل / جاهز -->
+                        <div id="step-ready" class="flex flex-col items-center gap-2 opacity-40">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-batoota-sand text-batoota-brown">3</div>
+                            <span class="text-xs sm:text-sm font-bold text-batoota-dark">جاهز للتقديم</span>
+                        </div>
+                    </div>
+                    <div id="track-status-message" class="mt-4 p-3 rounded-2xl bg-batoota-cream text-center text-sm font-bold text-batoota-brown border border-batoota-karak/20">
+                        طلبك وصل للكاشير، جاري البدء بتحضيره...
+                    </div>
+                </div>
+
+                <!-- Summary of tracked order -->
+                <div id="track-order-items" class="text-xs text-gray-600 bg-gray-50 rounded-2xl p-3 space-y-1"></div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" id="category-filters">
+                <button onclick="filterCategory('الكل')" data-cat="الكل" class="cat-btn px-4 py-2 rounded-2xl text-sm font-bold bg-batoota-dark text-white shadow-sm shrink-0 transition">
+                    الكل
+                </button>
+                <button onclick="filterCategory('شاي')" data-cat="شاي" class="cat-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition">
+                    الشاي والكرك
+                </button>
+                <button onclick="filterCategory('مأكولات')" data-cat="مأكولات" class="cat-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition">
+                    البليلة والمأكولات
+                </button>
+            </div>
+
+            <!-- Menu Items Grid -->
+            <div id="customer-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-28">
+                <!-- Skeleton loading cards -->
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-batoota-sand animate-pulse h-36"></div>
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-batoota-sand animate-pulse h-36"></div>
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-batoota-sand animate-pulse h-36"></div>
+            </div>
+
+            <!-- Floating Bottom Cart Bar -->
+            <div id="floating-cart-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-2xl">
+                <button onclick="openCartModal()" class="w-full bg-batoota-dark hover:bg-batoota-brown text-white rounded-3xl p-4 shadow-2xl border-2 border-batoota-gold flex items-center justify-between transition-transform active:scale-98">
+                    <div class="flex items-center gap-3">
+                        <span id="cart-count-badge" class="w-9 h-9 rounded-2xl bg-batoota-gold text-batoota-dark font-extrabold flex items-center justify-center text-base">
+                            0
+                        </span>
+                        <div class="text-right">
+                            <span class="block text-sm font-extrabold">عرض السلة وإتمام الطلب</span>
+                            <span class="block text-xs text-batoota-sand/80">اضغط للمراجعة وإضافة ملاحظاتك</span>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <span id="cart-total-bar" class="text-lg font-extrabold text-batoota-gold">0 ريال</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. MERCHANT DASHBOARD VIEW                 -->
+        <!-- ========================================== -->
+        <section id="view-merchant" class="hidden space-y-6">
+            
+            <!-- Merchant Header & Stats -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-batoota-sand">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-batoota-sand">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-batoota-dark">لوحة تحكم التاجر — بطوطة</h2>
+                        <p class="text-sm text-gray-600">إدارة الطلبات الواردة لحظياً وتعديل أصناف وأسعار المنيو</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-test-sound" onclick="playOrderAlertSound()" class="px-3.5 py-2.5 rounded-2xl bg-batoota-sand hover:bg-batoota-gold/30 text-batoota-dark text-xs font-bold flex items-center gap-1.5 transition">
+                            <span>🔔 اختبار صوت التنبيه</span>
+                        </button>
+                        <button onclick="lockMerchant()" class="px-3.5 py-2.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition">
+                            قفل اللوحة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Summary Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-amber-800 block">طلبات جديدة</span>
+                        <span id="stat-new-orders" class="text-2xl font-extrabold text-amber-600 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-blue-800 block">قيد التحضير</span>
+                        <span id="stat-prep-orders" class="text-2xl font-extrabold text-blue-600 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-emerald-800 block">مكتملة اليوم</span>
+                        <span id="stat-done-orders" class="text-2xl font-extrabold text-emerald-600 mt-1 block">0</span>
+                    </div>
+                    <div class="bg-batoota-cream border border-batoota-karak/30 rounded-2xl p-3.5">
+                        <span class="text-xs font-bold text-batoota-brown block">إجمالي مبيعات اليوم</span>
+                        <span id="stat-today-sales" class="text-2xl font-extrabold text-batoota-dark mt-1 block">0 ريال</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Merchant Navigation Tabs -->
+            <div class="flex gap-2 overflow-x-auto pb-1">
+                <button onclick="switchMerchantTab('orders')" id="tab-btn-orders" class="merchant-tab-btn px-5 py-3 rounded-2xl text-sm font-extrabold bg-batoota-dark text-white shadow shrink-0 transition">
+                    الطلبات الواردة (مباشر)
+                </button>
+                <button onclick="switchMerchantTab('menu')" id="tab-btn-menu" class="merchant-tab-btn px-5 py-3 rounded-2xl text-sm font-extrabold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition">
+                    إدارة الأصناف والأسعار
+                </button>
+                <button onclick="switchMerchantTab('qr')" id="tab-btn-qr" class="merchant-tab-btn px-5 py-3 rounded-2xl text-sm font-extrabold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition">
+                    مولد رمز QR للطاولات
+                </button>
+            </div>
+
+            <!-- TAB 1: LIVE INCOMING ORDERS -->
+            <div id="merchant-tab-orders" class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <button onclick="filterOrders('الكل')" data-ostatus="الكل" class="order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-batoota-brown text-white">الكل</button>
+                        <button onclick="filterOrders('جديد')" data-ostatus="جديد" class="order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200">جديد</button>
+                        <button onclick="filterOrders('قيد التحضير')" data-ostatus="قيد التحضير" class="order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200">قيد التحضير</button>
+                        <button onclick="filterOrders('مكتمل')" data-ostatus="مكتمل" class="order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200">مكتمل</button>
+                    </div>
+                </div>
+
+                <div id="merchant-orders-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Orders populated dynamically -->
+                </div>
+            </div>
+
+            <!-- TAB 2: MANAGE MENU ITEMS & PRICES -->
+            <div id="merchant-tab-menu" class="hidden space-y-6">
+                <!-- Add New Item Form -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-batoota-sand">
+                    <h3 class="text-lg font-extrabold text-batoota-dark mb-4">إضافة صنف جديد للمنيو</h3>
+                    <form id="add-item-form" onsubmit="handleAddMenuItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <input type="text" id="new-item-name" required placeholder="اسم الصنف (مثال: بطاطس مقلي)" class="px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm">
+                        <input type="text" id="new-item-size" placeholder="الحجم (اختياري: صغير / كبير)" class="px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm">
+                        <input type="number" id="new-item-price" required min="1" step="0.5" placeholder="السعر (ريال)" class="px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm">
+                        <select id="new-item-category" class="px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm bg-white">
+                            <option value="شاي">قسم: شاي ومشروبات</option>
+                            <option value="مأكولات">قسم: مأكولات وبليلة</option>
+                            <option value="إضافات">قسم: إضافات وخلطات</option>
+                        </select>
+                        <button type="submit" class="px-5 py-3 rounded-2xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-sm shadow transition">
+                            + إضافة للمنيو
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Existing Items List -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-batoota-sand">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-extrabold text-batoota-dark">الأصناف الحالية (التعديل ينعكس فوراً للزبائن)</h3>
+                        <button onclick="resetDefaultMenu()" class="text-xs text-batoota-karak hover:underline font-bold">
+                            استعادة أصناف بطوطة الافتراضية
+                        </button>
+                    </div>
+                    <div id="merchant-menu-list" class="space-y-3">
+                        <!-- Menu items editable rows -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: QR CODE GENERATOR FOR TABLES -->
+            <div id="merchant-tab-qr" class="hidden">
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-batoota-sand grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-extrabold text-batoota-dark">مولد رمز QR للطاولات</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            بدلاً من طباعة منيو ورقي، اطبع هذا الرمز وضعه على الطاولة. عند مسحه بكاميرا الجوال سيفتح المنيو مباشرة برقم الطاولة المحدد!
+                        </p>
+                        
+                        <div>
+                            <label class="block text-sm font-bold text-batoota-dark mb-1.5">اختر رقم الطاولة أو نوع الطلب:</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="qr-table-input" value="طاولة 1" oninput="generateTableQR()" placeholder="مثال: طاولة 1 أو سفري" class="flex-1 px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm font-bold">
+                                <button onclick="generateTableQR()" class="px-4 py-3 rounded-2xl bg-batoota-sand text-batoota-dark font-bold text-sm hover:bg-batoota-gold/40 transition">
+                                    تحديث
+                                </button>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                <button type="button" onclick="setQRPreset('طاولة 1')" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">طاولة 1</button>
+                                <button type="button" onclick="setQRPreset('طاولة 2')" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">طاولة 2</button>
+                                <button type="button" onclick="setQRPreset('طاولة 3')" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">طاولة 3</button>
+                                <button type="button" onclick="setQRPreset('طاولة 4')" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">طاولة 4</button>
+                                <button type="button" onclick="setQRPreset('طلب عام')" class="px-3 py-1 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold">طلب عام</button>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button onclick="window.print()" class="px-6 py-3 rounded-2xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-sm shadow transition flex items-center gap-2">
+                                <span>🖨️ طباعة بطاقة الطاولة</span>
+                            </button>
+                            <button onclick="copyQRLink()" class="px-4 py-3 rounded-2xl bg-batoota-sand hover:bg-batoota-gold/30 text-batoota-dark font-bold text-sm transition">
+                                نسخ الرابط
+                            </button>
+                        </div>
+                        <p id="qr-url-preview" class="text-[11px] text-gray-400 break-all font-mono dir-ltr text-left"></p>
+                    </div>
+
+                    <!-- Printable QR Card Preview -->
+                    <div class="flex justify-center">
+                        <div id="qr-print-area" class="bg-batoota-cream border-4 border-batoota-dark rounded-3xl p-6 text-center shadow-lg w-72">
+                            <div class="text-2xl font-extrabold text-batoota-dark mb-1">بطوطة</div>
+                            <div class="text-xs font-bold text-batoota-karak mb-4">شاي كرك • شاي حليب • بليلة</div>
+                            <div class="bg-white p-4 rounded-2xl inline-block shadow-inner border border-batoota-sand">
+                                <div id="qrcode-container" class="flex items-center justify-center"></div>
+                            </div>
+                            <div id="qr-card-label" class="mt-4 inline-block px-4 py-1.5 rounded-full bg-batoota-dark text-batoota-gold font-extrabold text-base">
+                                طاولة 1
+                            </div>
+                            <p class="text-xs font-bold text-batoota-brown mt-3">امسح الرمز بكاميرا الجوال للطلب</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL 1: CUSTOMER CART & CHECKOUT          -->
+    <!-- ========================================== -->
+    <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="p-5 bg-batoota-dark text-white flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-batoota-gold">سلة طلباتك</h3>
+                <button onclick="closeCartModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <!-- Customer Details Form -->
+                <div class="pt-4 border-t border-gray-200 space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">رقم الطاولة أو الاسم (مطلوب) *</label>
+                        <input type="text" id="order-table-or-name" placeholder="مثال: طاولة 3 أو أبو محمد" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">رقم الجوال (اختياري)</label>
+                        <input type="tel" id="order-phone" placeholder="05XXXXXXXX" class="w-full px-4 py-3 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">ملاحظات إضافية على الطلب (اختياري)</label>
+                        <textarea id="order-notes" rows="2" placeholder="مثال: سكر زيادة، بدون هيل، شطة زيادة للبليلة..." class="w-full px-4 py-2.5 rounded-2xl border border-gray-300 focus:border-batoota-karak focus:outline-none text-sm"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-5 bg-batoota-cream border-t border-batoota-sand space-y-3">
+                <div class="flex items-center justify-between text-base font-extrabold">
+                    <span>الإجمالي الكلي:</span>
+                    <span id="modal-cart-total" class="text-xl text-batoota-brown">0 ريال</span>
+                </div>
+                <button id="btn-submit-order" onclick="submitCustomerOrder()" class="w-full py-3.5 rounded-2xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+                    <span>إرسال الطلب الآن</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 2: MERCHANT PIN ACCESS               -->
+    <!-- ========================================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-batoota-sand text-batoota-dark mx-auto flex items-center justify-center text-2xl font-extrabold">
+                🔒
+            </div>
+            <div>
+                <h3 class="text-xl font-extrabold text-batoota-dark">دخول لوحة التاجر</h3>
+                <p class="text-xs text-gray-500 mt-1">أدخل رمز الدخول الخاص بإدارة مشروع بطوطة</p>
+                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+                    الرمز الافتراضي للتجربة: 1234
+                </span>
+            </div>
+            <input type="password" id="merchant-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" onkeyup="if(event.key==='Enter') verifyPin()" class="w-full text-center text-2xl tracking-widest font-extrabold px-4 py-3 rounded-2xl border-2 border-gray-300 focus:border-batoota-karak focus:outline-none">
+            <div class="flex gap-2">
+                <button onclick="closePinModal()" class="flex-1 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm">إلغاء</button>
+                <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-sm">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL 3: EDIT MENU ITEM                    -->
+    <!-- ========================================== -->
+    <div id="edit-item-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-batoota-dark">تعديل بيانات الصنف</h3>
+                <button onclick="closeEditItemModal()" class="text-gray-400 hover:text-gray-700 font-bold">✕</button>
+            </div>
+            <input type="hidden" id="edit-item-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">اسم الصنف</label>
+                    <input type="text" id="edit-item-name" class="w-full px-4 py-2.5 rounded-2xl border border-gray-300 text-sm font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">الحجم (اختياري)</label>
+                        <input type="text" id="edit-item-size" class="w-full px-4 py-2.5 rounded-2xl border border-gray-300 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-700 mb-1">السعر (ريال)</label>
+                        <input type="number" id="edit-item-price" min="0.5" step="0.5" class="w-full px-4 py-2.5 rounded-2xl border border-gray-300 text-sm font-bold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1">القسم</label>
+                    <select id="edit-item-category" class="w-full px-4 py-2.5 rounded-2xl border border-gray-300 text-sm bg-white">
+                        <option value="شاي">قسم: شاي ومشروبات</option>
+                        <option value="مأكولات">قسم: مأكولات وبليلة</option>
+                        <option value="إضافات">قسم: إضافات وخلطات</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+                <button onclick="closeEditItemModal()" class="flex-1 py-3 rounded-2xl bg-gray-100 text-gray-700 font-bold text-sm">إلغاء</button>
+                <button onclick="saveEditedMenuItem()" class="flex-1 py-3 rounded-2xl bg-batoota-dark text-batoota-gold font-extrabold text-sm">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FIREBASE & APPLICATION LOGIC               -->
+    <!-- ========================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Configuration & App ID
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'batoota-tea-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isFirebaseReady = false;
+
+        // Application State
+        let menuItems = [];
+        let ordersList = [];
+        let cart = []; // { id, name, size, price, qty }
+        let selectedCategory = 'الكل';
+        let selectedOrderFilter = 'الكل';
+        let isMerchantUnlocked = false;
+        let activeTrackedOrderId = null;
+        let knownOrderIds = new Set();
+        let isInitialOrdersLoad = true;
+        const MERCHANT_PIN = "1234";
+
+        // Default Menu Data for "بطوطة"
+        const DEFAULT_MENU = [
+            { name: "شاي كرك", size: "صغير", price: 4, category: "شاي", available: true, order: 1 },
+            { name: "شاي كرك", size: "كبير", price: 6, category: "شاي", available: true, order: 2 },
+            { name: "شاي حليب", size: "صغير", price: 3, category: "شاي", available: true, order: 3 },
+            { name: "شاي حليب", size: "كبير", price: 5, category: "شاي", available: true, order: 4 },
+            { name: "شاي عادي", size: "صغير", price: 2, category: "شاي", available: true, order: 5 },
+            { name: "شاي عادي", size: "كبير", price: 4, category: "شاي", available: true, order: 6 },
+            { name: "بليلة", size: "", price: 3, category: "مأكولات", available: true, order: 7 }
+        ];
+
+        // Parse URL Query Parameters (for QR code table scanning)
+        function initTableFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const tableParam = params.get('table');
+            if (tableParam) {
+                const decodedTable = decodeURIComponent(tableParam);
+                document.getElementById('display-table-number').textContent = decodedTable;
+                document.getElementById('order-table-or-name').value = decodedTable;
+            }
+        }
+
+        // Toast Notification Helper
+        window.showToast = function(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-800 text-white border-emerald-500',
+                error: 'bg-red-800 text-white border-red-500',
+                info: 'bg-batoota-dark text-batoota-gold border-batoota-gold'
+            };
+            toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-2xl shadow-xl text-sm font-bold text-center transition-all duration-300 transform translate-y-0 opacity-100`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        // Play Pleasant Chime Alert via Tone.js
+        window.playOrderAlertSound = async function() {
+            try {
+                await Tone.start();
+                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                const now = Tone.now();
+                synth.triggerAttackRelease("C5", "8n", now);
+                synth.triggerAttackRelease("E5", "8n", now + 0.15);
+                synth.triggerAttackRelease("G5", "4n", now + 0.3);
+            } catch (e) {
+                console.warn("Audio alert skipped:", e);
+            }
+        };
+
+        // Initialize Firebase & Auth
+        async function initApp() {
+            initTableFromURL();
+
+            if (!firebaseConfig) {
+                updateConnectionBadge(false);
+                // Fallback to in-memory default menu if config missing
+                menuItems = DEFAULT_MENU.map((item, idx) => ({ id: 'local_' + idx, ...item }));
+                renderCustomerMenu();
+                renderMerchantMenu();
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        currentUser = user;
+                        isFirebaseReady = true;
+                        updateConnectionBadge(true);
+                        await seedDefaultMenuIfEmpty();
+                        subscribeToMenu();
+                        subscribeToOrders();
+                    }
+                });
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                updateConnectionBadge(false);
+                showToast("حدث خطأ في الاتصال بقاعدة البيانات", "error");
+            }
+        }
+
+        function updateConnectionBadge(connected) {
+            const badge = document.getElementById('connection-badge');
+            if (connected) {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-900/70 text-emerald-200 border border-emerald-500/40";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> متصل مباشر`;
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-900/70 text-red-200 border border-red-500/40";
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span> وضع محلي`;
+            }
+        }
+
+        // Firestore Collection References (Rule 1: Strict Path)
+        function getMenuCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'batoota_menu');
+        }
+        function getOrdersCollection() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'batoota_orders');
+        }
+
+        // Seed Default Menu if Collection is Empty
+        async function seedDefaultMenuIfEmpty() {
+            if (!currentUser) return;
+            try {
+                const snap = await getDocs(getMenuCollection());
+                if (snap.empty) {
+                    for (const item of DEFAULT_MENU) {
+                        await addDoc(getMenuCollection(), {
+                            ...item,
+                            createdAt: Date.now()
+                        });
+                    }
+                } else {
+                    // Clean up any accidental duplicate items in Firestore
+                    const seen = new Set();
+                    for (const docSnap of snap.docs) {
+                        const d = docSnap.data();
+                        const key = `${(d.name || '').trim()}_${(d.size || '').trim()}`;
+                        if (seen.has(key)) {
+                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'batoota_menu', docSnap.id));
+                        } else {
+                            seen.add(key);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error("Error seeding menu:", e);
+            }
+        }
+
+        // Real-time Menu Listener (Rule 2: Fetch all, sort in JS, deduplicate)
+        function subscribeToMenu() {
+            if (!currentUser) return;
+            onSnapshot(getMenuCollection(), (snapshot) => {
+                const items = [];
+                const seenKeys = new Set();
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const uniqueKey = `${(data.name || '').trim()}_${(data.size || '').trim()}`;
+                    if (!seenKeys.has(uniqueKey)) {
+                        seenKeys.add(uniqueKey);
+                        items.push({ id: docSnap.id, ...data });
+                    }
+                });
+                // Sort in JS memory
+                items.sort((a, b) => (a.order || 99) - (b.order || 99));
+                menuItems = items;
+                renderCustomerMenu();
+                renderMerchantMenu();
+            }, (error) => {
+                console.error("Menu snapshot error:", error);
+            });
+        }
+
+        // Real-time Orders Listener
+        function subscribeToOrders() {
+            if (!currentUser) return;
+            onSnapshot(getOrdersCollection(), (snapshot) => {
+                const orders = [];
+                let hasNewIncoming = false;
+
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    orders.push({ id: docSnap.id, ...data });
+
+                    if (!isInitialOrdersLoad && !knownOrderIds.has(docSnap.id) && data.status === 'جديد') {
+                        hasNewIncoming = true;
+                    }
+                    knownOrderIds.add(docSnap.id);
+                });
+
+                // Sort newest first in JS memory
+                orders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                ordersList = orders;
+
+                if (hasNewIncoming) {
+                    playOrderAlertSound();
+                    if (isMerchantUnlocked) {
+                        showToast("🔔 وصل طلب جديد الآن!", "info");
+                    }
+                }
+                isInitialOrdersLoad = false;
+
+                renderMerchantOrders();
+                updateMerchantStats();
+                updateTrackedOrderUI();
+            }, (error) => {
+                console.error("Orders snapshot error:", error);
+            });
+        }
+
+        // ==========================================
+        // CUSTOMER VIEW RENDERING & CART LOGIC
+        // ==========================================
+        window.filterCategory = function(cat) {
+            selectedCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn px-4 py-2 rounded-2xl text-sm font-bold bg-batoota-dark text-white shadow-sm shrink-0 transition";
+                } else {
+                    btn.className = "cat-btn px-4 py-2 rounded-2xl text-sm font-bold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition";
+                }
+            });
+            renderCustomerMenu();
+        };
+
+        function renderCustomerMenu() {
+            const grid = document.getElementById('customer-menu-grid');
+            const filtered = menuItems.filter(item => {
+                if (selectedCategory === 'الكل') return true;
+                return item.category === selectedCategory;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-batoota-sand text-gray-500 font-bold">لا توجد أصناف متاحة في هذا القسم حالياً</div>`;
+                return;
+            }
+
+            // Group items by name so sizes (صغير / كبير) appear inside a single unified card without duplication
+            const groupedMap = new Map();
+            filtered.forEach(item => {
+                const groupKey = item.name.trim();
+                if (!groupedMap.has(groupKey)) {
+                    groupedMap.set(groupKey, {
+                        name: item.name,
+                        category: item.category,
+                        variants: []
+                    });
+                }
+                groupedMap.get(groupKey).variants.push(item);
+            });
+
+            grid.innerHTML = Array.from(groupedMap.values()).map(group => {
+                const hasMultipleSizes = group.variants.length > 1 || (group.variants[0] && group.variants[0].size);
+
+                return `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border border-batoota-sand hover:border-batoota-karak transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-batoota-sand text-batoota-brown">
+                                ${escapeHTML(group.category || 'منيو بطوطة')}
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-batoota-dark mt-2">
+                            ${escapeHTML(group.name)}
+                        </h3>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-batoota-cream space-y-2.5">
+                        ${group.variants.map(variant => {
+                            const inCart = cart.find(c => c.id === variant.id);
+                            const qty = inCart ? inCart.qty : 0;
+                            const isAvailable = variant.available !== false;
+                            const sizeLabel = variant.size ? escapeHTML(variant.size) : 'سعر موحد';
+
+                            return `
+                            <div class="flex items-center justify-between gap-2 bg-batoota-cream/70 p-2.5 rounded-2xl border border-batoota-sand/80 ${!isAvailable ? 'opacity-60' : ''}">
+                                <div class="flex items-center gap-2">
+                                    ${hasMultipleSizes ? `<span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-white text-batoota-brown border border-batoota-sand">${sizeLabel}</span>` : ''}
+                                    <span class="text-base font-extrabold text-batoota-dark">${variant.price} <span class="text-xs font-bold text-gray-500">ريال</span></span>
+                                </div>
+
+                                <div class="shrink-0">
+                                    ${!isAvailable ? `
+                                        <span class="px-3 py-1.5 rounded-xl bg-gray-200 text-gray-500 text-xs font-extrabold">نفذت الكمية</span>
+                                    ` : qty === 0 ? `
+                                        <button onclick="addToCart('${variant.id}')" class="px-4 py-2 rounded-xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-xs shadow-xs transition">
+                                            + أضف
+                                        </button>
+                                    ` : `
+                                        <div class="flex items-center gap-2 bg-batoota-dark text-white rounded-xl p-1">
+                                            <button onclick="updateCartQty('${variant.id}', 1)" class="w-7 h-7 rounded-lg bg-batoota-gold text-batoota-dark font-extrabold text-base flex items-center justify-center">+</button>
+                                            <span class="font-extrabold text-sm w-4 text-center">${qty}</span>
+                                            <button onclick="updateCartQty('${variant.id}', -1)" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white font-extrabold text-base flex items-center justify-center">-</button>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        window.addToCart = function(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item || item.available === false) return;
+
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    size: item.size || '',
+                    price: Number(item.price),
+                    qty: 1
+                });
+            }
+            updateCartUI();
+            renderCustomerMenu();
+        };
+
+        window.updateCartQty = function(itemId, delta) {
+            const idx = cart.findIndex(c => c.id === itemId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+            renderCustomerMenu();
+            renderCartModalItems();
+        };
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const bar = document.getElementById('floating-cart-bar');
+            if (totalQty > 0) {
+                bar.classList.remove('hidden');
+                document.getElementById('cart-count-badge').textContent = totalQty;
+                document.getElementById('cart-total-bar').textContent = `${totalPrice} ريال`;
+            } else {
+                bar.classList.add('hidden');
+                closeCartModal();
+            }
+            document.getElementById('modal-cart-total').textContent = `${totalPrice} ريال`;
+        }
+
+        window.openCartModal = function() {
+            renderCartModalItems();
+            document.getElementById('cart-modal').classList.remove('hidden');
+        };
+
+        window.closeCartModal = function() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        };
+
+        function renderCartModalItems() {
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-500 py-4 text-sm">السلة فارغة</p>`;
+                return;
+            }
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between bg-batoota-cream p-3 rounded-2xl border border-batoota-sand">
+                    <div>
+                        <div class="font-extrabold text-sm text-batoota-dark">
+                            ${escapeHTML(item.name)} ${item.size ? `(${escapeHTML(item.size)})` : ''}
+                        </div>
+                        <div class="text-xs text-batoota-karak font-bold">${item.price} ريال × ${item.qty} = ${item.price * item.qty} ريال</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 rounded-xl bg-batoota-dark text-batoota-gold font-extrabold">+</button>
+                        <span class="font-extrabold text-sm w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 rounded-xl bg-gray-200 text-gray-700 font-extrabold">-</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.submitCustomerOrder = async function() {
+            if (cart.length === 0) return;
+
+            const customerLabel = document.getElementById('order-table-or-name').value.trim();
+            const phone = document.getElementById('order-phone').value.trim();
+            const notes = document.getElementById('order-notes').value.trim();
+
+            if (!customerLabel) {
+                showToast("يرجى كتابة رقم الطاولة أو اسمك لإرسال الطلب", "error");
+                document.getElementById('order-table-or-name').focus();
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit-order');
+            btn.disabled = true;
+            btn.textContent = "جاري إرسال الطلب...";
+
+            const orderNumber = Math.floor(100 + Math.random() * 900); // 3-digit order code
+            const totalAmount = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            const orderPayload = {
+                orderNumber,
+                customerLabel,
+                phone,
+                notes,
+                items: cart.map(i => ({
+                    name: i.name,
+                    size: i.size,
+                    price: i.price,
+                    qty: i.qty
+                })),
+                totalAmount,
+                status: 'جديد',
+                createdAt: Date.now()
+            };
+
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const docRef = await addDoc(getOrdersCollection(), orderPayload);
+                    activeTrackedOrderId = docRef.id;
+                } else {
+                    // Fallback local mode
+                    const localId = 'ord_' + Date.now();
+                    ordersList.unshift({ id: localId, ...orderPayload });
+                    activeTrackedOrderId = localId;
+                    renderMerchantOrders();
+                    updateMerchantStats();
+                }
+
+                // Clear cart & show tracker
+                cart = [];
+                updateCartUI();
+                renderCustomerMenu();
+                closeCartModal();
+                document.getElementById('order-notes').value = '';
+                showToast("تم إرسال طلبك بنجاح! جاري التحضير ☕", "success");
+                updateTrackedOrderUI();
+            } catch (err) {
+                console.error("Order submit error:", err);
+                showToast("تعذر إرسال الطلب، حاول مرة أخرى", "error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "إرسال الطلب الآن";
+            }
+        };
+
+        function updateTrackedOrderUI() {
+            const card = document.getElementById('active-order-card');
+            if (!activeTrackedOrderId) {
+                card.classList.add('hidden');
+                return;
+            }
+            const order = ordersList.find(o => o.id === activeTrackedOrderId);
+            if (!order) return;
+
+            card.classList.remove('hidden');
+            document.getElementById('track-order-code').textContent = `#${order.orderNumber}`;
+
+            const stepNew = document.getElementById('step-new');
+            const stepPrep = document.getElementById('step-preparing');
+            const stepReady = document.getElementById('step-ready');
+            const msgBox = document.getElementById('track-status-message');
+
+            // Reset styles
+            [stepPrep, stepReady].forEach(el => {
+                el.classList.add('opacity-40');
+                el.querySelector('div').className = "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-batoota-sand text-batoota-brown";
+            });
+
+            if (order.status === 'جديد') {
+                msgBox.textContent = "⏳ تم استلام طلبك بنجاح، بانتظار بدء التحضير...";
+                msgBox.className = "mt-4 p-3 rounded-2xl bg-amber-50 text-center text-sm font-bold text-amber-800 border border-amber-200";
+            } else if (order.status === 'قيد التحضير') {
+                stepPrep.classList.remove('opacity-40');
+                stepPrep.querySelector('div').className = "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-batoota-gold text-batoota-dark shadow animate-pulse-gold";
+                msgBox.textContent = "🔥 طلبك الآن على النار! جاري تحضير مشروبك بكل حب...";
+                msgBox.className = "mt-4 p-3 rounded-2xl bg-blue-50 text-center text-sm font-bold text-blue-800 border border-blue-200";
+            } else if (order.status === 'مكتمل') {
+                stepPrep.classList.remove('opacity-40');
+                stepPrep.querySelector('div').className = "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-600 text-white";
+                stepReady.classList.remove('opacity-40');
+                stepReady.querySelector('div').className = "w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm bg-emerald-600 text-white shadow";
+                msgBox.textContent = "✅ طلبك جاهز! بالعافية عليك مقدماً ☕";
+                msgBox.className = "mt-4 p-3 rounded-2xl bg-emerald-50 text-center text-sm font-bold text-emerald-800 border border-emerald-200";
+            } else if (order.status === 'ملغي') {
+                msgBox.textContent = "❌ عذراً، تم إلغاء هذا الطلب. يرجى مراجعة الكاشير.";
+                msgBox.className = "mt-4 p-3 rounded-2xl bg-red-50 text-center text-sm font-bold text-red-800 border border-red-200";
+            }
+
+            const itemsSummary = (order.items || []).map(i => `${i.qty}× ${i.name} ${i.size ? '('+i.size+')' : ''}`).join(' • ');
+            document.getElementById('track-order-items').innerHTML = `<strong>تفاصيل الطلب (${escapeHTML(order.customerLabel)}):</strong> ${escapeHTML(itemsSummary)} — <strong>الإجمالي: ${order.totalAmount} ريال</strong>`;
+        }
+
+        window.dismissActiveOrder = function() {
+            activeTrackedOrderId = null;
+            document.getElementById('active-order-card').classList.add('hidden');
+        };
+
+        // ==========================================
+        // NAVIGATION & MERCHANT SECURITY
+        // ==========================================
+        window.switchView = function(view) {
+            const custView = document.getElementById('view-customer');
+            const merchView = document.getElementById('view-merchant');
+            const btnCust = document.getElementById('btn-switch-customer');
+            const btnMerch = document.getElementById('btn-switch-merchant');
+
+            if (view === 'customer') {
+                custView.classList.remove('hidden');
+                merchView.classList.add('hidden');
+                btnCust.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-batoota-gold text-batoota-dark shadow";
+                btnMerch.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-batoota-sand hover:text-white flex items-center gap-1.5";
+            } else {
+                custView.classList.add('hidden');
+                merchView.classList.remove('hidden');
+                btnMerch.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-batoota-gold text-batoota-dark shadow flex items-center gap-1.5";
+                btnCust.className = "px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all text-batoota-sand hover:text-white";
+                generateTableQR();
+            }
+        };
+
+        window.requestMerchantAccess = function() {
+            if (isMerchantUnlocked) {
+                switchView('merchant');
+            } else {
+                document.getElementById('merchant-pin-input').value = '';
+                document.getElementById('pin-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('merchant-pin-input').focus(), 100);
+            }
+        };
+
+        window.closePinModal = function() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        };
+
+        window.verifyPin = function() {
+            const val = document.getElementById('merchant-pin-input').value.trim();
+            if (val === MERCHANT_PIN) {
+                isMerchantUnlocked = true;
+                closePinModal();
+                switchView('merchant');
+                showToast("تم الدخول إلى لوحة التاجر بنجاح", "success");
+            } else {
+                showToast("رمز الدخول غير صحيح (الافتراضي: 1234)", "error");
+            }
+        };
+
+        window.lockMerchant = function() {
+            isMerchantUnlocked = false;
+            switchView('customer');
+            showToast("تم قفل لوحة التاجر", "info");
+        };
+
+        window.switchMerchantTab = function(tabName) {
+            ['orders', 'menu', 'qr'].forEach(t => {
+                document.getElementById(`merchant-tab-${t}`).classList.add('hidden');
+                document.getElementById(`tab-btn-${t}`).className = "merchant-tab-btn px-5 py-3 rounded-2xl text-sm font-extrabold bg-white text-batoota-dark border border-batoota-sand hover:border-batoota-karak shrink-0 transition";
+            });
+            document.getElementById(`merchant-tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-btn-${tabName}`).className = "merchant-tab-btn px-5 py-3 rounded-2xl text-sm font-extrabold bg-batoota-dark text-white shadow shrink-0 transition";
+
+            if (tabName === 'qr') {
+                generateTableQR();
+            }
+        };
+
+        // ==========================================
+        // MERCHANT: LIVE ORDERS MANAGEMENT
+        // ==========================================
+        window.filterOrders = function(status) {
+            selectedOrderFilter = status;
+            document.querySelectorAll('.order-filter-btn').forEach(btn => {
+                if (btn.dataset.ostatus === status) {
+                    btn.className = "order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-batoota-brown text-white";
+                } else {
+                    btn.className = "order-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-gray-700 border border-gray-200";
+                }
+            });
+            renderMerchantOrders();
+        };
+
+        function updateMerchantStats() {
+            const startOfDay = new Date();
+            startOfDay.setHours(0, 0, 0, 0);
+            const todayTs = startOfDay.getTime();
+
+            const newCount = ordersList.filter(o => o.status === 'جديد').length;
+            const prepCount = ordersList.filter(o => o.status === 'قيد التحضير').length;
+            const todayCompleted = ordersList.filter(o => o.status === 'مكتمل' && (o.createdAt || 0) >= todayTs);
+            const todaySales = todayCompleted.reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+
+            document.getElementById('stat-new-orders').textContent = newCount;
+            document.getElementById('stat-prep-orders').textContent = prepCount;
+            document.getElementById('stat-done-orders').textContent = todayCompleted.length;
+            document.getElementById('stat-today-sales').textContent = `${todaySales} ريال`;
+
+            const badge = document.getElementById('pending-orders-badge');
+            if (newCount > 0) {
+                badge.textContent = newCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderMerchantOrders() {
+            const container = document.getElementById('merchant-orders-list');
+            const filtered = ordersList.filter(o => {
+                if (selectedOrderFilter === 'الكل') return true;
+                return o.status === selectedOrderFilter;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-batoota-sand text-gray-500">
+                        <p class="font-bold text-base">لا توجد طلبات في هذا القسم حالياً</p>
+                        <p class="text-xs mt-1">أي طلب جديد يرسله الزبون سيظهر هنا فوراً مع تنبيه صوتي</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(order => {
+                const statusColors = {
+                    'جديد': 'bg-amber-100 text-amber-900 border-amber-300',
+                    'قيد التحضير': 'bg-blue-100 text-blue-900 border-blue-300',
+                    'مكتمل': 'bg-emerald-100 text-emerald-900 border-emerald-300',
+                    'ملغي': 'bg-red-100 text-red-900 border-red-300'
+                };
+                const badgeStyle = statusColors[order.status] || 'bg-gray-100 text-gray-800';
+                const timeStr = order.createdAt ? new Date(order.createdAt).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : '';
+
+                return `
+                <div class="bg-white rounded-3xl p-5 shadow-sm border-2 ${order.status === 'جديد' ? 'border-batoota-gold' : 'border-batoota-sand'} flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 pb-3 border-b border-gray-100">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-xl bg-batoota-dark text-batoota-gold font-extrabold text-sm">#${order.orderNumber}</span>
+                                <span class="font-extrabold text-base text-batoota-dark">${escapeHTML(order.customerLabel)}</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeStyle}">${order.status}</span>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-gray-500 mt-2">
+                            <span>🕒 الساعة: ${timeStr}</span>
+                            ${order.phone ? `<span>📱 ${escapeHTML(order.phone)}</span>` : ''}
+                        </div>
+
+                        <!-- Ordered Items -->
+                        <div class="mt-3 bg-batoota-cream rounded-2xl p-3 space-y-1.5">
+                            ${(order.items || []).map(item => `
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="font-bold text-batoota-dark">
+                                        <span class="inline-block w-6 text-center bg-batoota-gold/30 rounded-lg font-extrabold text-batoota-brown ml-1">${item.qty}×</span>
+                                        ${escapeHTML(item.name)} ${item.size ? `(${escapeHTML(item.size)})` : ''}
+                                    </span>
+                                    <span class="font-bold text-gray-600">${item.price * item.qty} ريال</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        ${order.notes ? `
+                            <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                                <strong>ملاحظة الزبون:</strong> ${escapeHTML(order.notes)}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="pt-3 border-t border-gray-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gray-500">الإجمالي المطلوب:</span>
+                            <span class="text-lg font-extrabold text-batoota-brown">${order.totalAmount} ريال</span>
+                        </div>
+
+                        <!-- Status Action Buttons -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="changeOrderStatus('${order.id}', 'قيد التحضير')" class="py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition">
+                                قيد التحضير
+                            </button>
+                            <button onclick="changeOrderStatus('${order.id}', 'مكتمل')" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
+                                مكتمل ✓
+                            </button>
+                            <button onclick="deleteOrderRecord('${order.id}')" class="py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        window.changeOrderStatus = async function(orderId, newStatus) {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'batoota_orders', orderId);
+                    await updateDoc(ref, { status: newStatus });
+                } else {
+                    const ord = ordersList.find(o => o.id === orderId);
+                    if (ord) ord.status = newStatus;
+                    renderMerchantOrders();
+                    updateMerchantStats();
+                    updateTrackedOrderUI();
+                }
+                showToast(`تم تحديث حالة الطلب إلى: ${newStatus}`, "success");
+            } catch (err) {
+                console.error("Status update failed:", err);
+                showToast("حدث خطأ أثناء تحديث الحالة", "error");
+            }
+        };
+
+        window.deleteOrderRecord = async function(orderId) {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'batoota_orders', orderId);
+                    await deleteDoc(ref);
+                } else {
+                    ordersList = ordersList.filter(o => o.id !== orderId);
+                    renderMerchantOrders();
+                    updateMerchantStats();
+                }
+                showToast("تم حذف الطلب", "info");
+            } catch (err) {
+                console.error("Delete order failed:", err);
+                showToast("تعذر حذف الطلب", "error");
+            }
+        };
+
+        // ==========================================
+        // MERCHANT: MENU ITEMS MANAGEMENT
+        // ==========================================
+        function renderMerchantMenu() {
+            const list = document.getElementById('merchant-menu-list');
+            if (menuItems.length === 0) {
+                list.innerHTML = `<p class="text-center text-gray-500 py-6 text-sm">لا توجد أصناف حالياً. أضف أول صنف من الأعلى.</p>`;
+                return;
+            }
+
+            list.innerHTML = menuItems.map(item => {
+                const isAvail = item.available !== false;
+                return `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl border ${isAvail ? 'bg-batoota-cream/60 border-batoota-sand' : 'bg-gray-100 border-gray-200'}">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white border border-batoota-sand text-batoota-brown">
+                            ${escapeHTML(item.category || 'عام')}
+                        </span>
+                        <div>
+                            <div class="font-extrabold text-base text-batoota-dark">
+                                ${escapeHTML(item.name)}
+                                ${item.size ? `<span class="text-xs text-batoota-karak">(${escapeHTML(item.size)})</span>` : ''}
+                            </div>
+                            <div class="text-sm font-extrabold text-emerald-700">${item.price} ريال</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="toggleItemAvailability('${item.id}', ${!isAvail})" class="px-3 py-2 rounded-xl text-xs font-bold border transition ${isAvail ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100' : 'bg-amber-100 text-amber-900 border-amber-300'}">
+                            ${isAvail ? 'متوفر (اضغط للإخفاء)' : 'غير متوفر (اضغط للتفعيل)'}
+                        </button>
+                        <button onclick="openEditItemModal('${item.id}')" class="px-3 py-2 rounded-xl bg-white hover:bg-gray-50 text-batoota-dark border border-gray-300 text-xs font-bold transition">
+                            تعديل
+                        </button>
+                        <button onclick="deleteMenuItem('${item.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        window.handleAddMenuItem = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-item-name').value.trim();
+            const size = document.getElementById('new-item-size').value.trim();
+            const price = parseFloat(document.getElementById('new-item-price').value);
+            const category = document.getElementById('new-item-category').value;
+
+            if (!name || isNaN(price) || price <= 0) return;
+
+            const newItem = {
+                name,
+                size,
+                price,
+                category,
+                available: true,
+                order: menuItems.length + 1,
+                createdAt: Date.now()
+            };
+
+            try {
+                if (isFirebaseReady && currentUser) {
+                    await addDoc(getMenuCollection(), newItem);
+                } else {
+                    menuItems.push({ id: 'local_' + Date.now(), ...newItem });
+                    renderCustomerMenu();
+                    renderMerchantMenu();
+                }
+                document.getElementById('add-item-form').reset();
+                showToast("تمت إضافة الصنف إلى المنيو بنجاح", "success");
+            } catch (err) {
+                console.error("Add item error:", err);
+                showToast("حدث خطأ أثناء إضافة الصنف", "error");
+            }
+        };
+
+        window.toggleItemAvailability = async function(itemId, newStatus) {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'batoota_menu', itemId);
+                    await updateDoc(ref, { available: newStatus });
+                } else {
+                    const item = menuItems.find(i => i.id === itemId);
+                    if (item) item.available = newStatus;
+                    renderCustomerMenu();
+                    renderMerchantMenu();
+                }
+                showToast(newStatus ? "تم تفعيل الصنف في المنيو" : "تم إخفاء الصنف مؤقتاً", "info");
+            } catch (err) {
+                console.error("Toggle availability error:", err);
+            }
+        };
+
+        window.openEditItemModal = function(itemId) {
+            const item = menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            document.getElementById('edit-item-id').value = item.id;
+            document.getElementById('edit-item-name').value = item.name;
+            document.getElementById('edit-item-size').value = item.size || '';
+            document.getElementById('edit-item-price').value = item.price;
+            document.getElementById('edit-item-category').value = item.category || 'شاي';
+            document.getElementById('edit-item-modal').classList.remove('hidden');
+        };
+
+        window.closeEditItemModal = function() {
+            document.getElementById('edit-item-modal').classList.add('hidden');
+        };
+
+        window.saveEditedMenuItem = async function() {
+            const id = document.getElementById('edit-item-id').value;
+            const name = document.getElementById('edit-item-name').value.trim();
+            const size = document.getElementById('edit-item-size').value.trim();
+            const price = parseFloat(document.getElementById('edit-item-price').value);
+            const category = document.getElementById('edit-item-category').value;
+
+            if (!name || isNaN(price) || price <= 0) {
+                showToast("يرجى إدخال اسم وسعر صحيحين", "error");
+                return;
+            }
+
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'batoota_menu', id);
+                    await updateDoc(ref, { name, size, price, category });
+                } else {
+                    const item = menuItems.find(i => i.id === id);
+                    if (item) Object.assign(item, { name, size, price, category });
+                    renderCustomerMenu();
+                    renderMerchantMenu();
+                }
+                closeEditItemModal();
+                showToast("تم حفظ التعديلات وتحديث المنيو", "success");
+            } catch (err) {
+                console.error("Edit item error:", err);
+                showToast("حدث خطأ أثناء التعديل", "error");
+            }
+        };
+
+        window.deleteMenuItem = async function(itemId) {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'batoota_menu', itemId);
+                    await deleteDoc(ref);
+                } else {
+                    menuItems = menuItems.filter(i => i.id !== itemId);
+                    renderCustomerMenu();
+                    renderMerchantMenu();
+                }
+                showToast("تم حذف الصنف من المنيو", "info");
+            } catch (err) {
+                console.error("Delete item error:", err);
+            }
+        };
+
+        window.resetDefaultMenu = async function() {
+            try {
+                if (isFirebaseReady && currentUser) {
+                    for (const item of menuItems) {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'batoota_menu', item.id));
+                    }
+                    for (const item of DEFAULT_MENU) {
+                        await addDoc(getMenuCollection(), { ...item, createdAt: Date.now() });
+                    }
+                } else {
+                    menuItems = DEFAULT_MENU.map((item, idx) => ({ id: 'local_' + idx, ...item }));
+                    renderCustomerMenu();
+                    renderMerchantMenu();
+                }
+                showToast("تمت استعادة منيو بطوطة الأساسي بنجاح", "success");
+            } catch (err) {
+                console.error("Reset menu error:", err);
+            }
+        };
+
+        // ==========================================
+        // MERCHANT: QR CODE GENERATOR
+        // ==========================================
+        let qrInstance = null;
+
+        window.setQRPreset = function(label) {
+            document.getElementById('qr-table-input').value = label;
+            generateTableQR();
+        };
+
+        window.generateTableQR = function() {
+            const label = document.getElementById('qr-table-input').value.trim() || 'طلب عام';
+            document.getElementById('qr-card-label').textContent = label;
+
+            const baseUrl = window.location.href.split('?')[0];
+            const fullUrl = `${baseUrl}?table=${encodeURIComponent(label)}`;
+            document.getElementById('qr-url-preview').textContent = fullUrl;
+
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = '';
+            try {
+                qrInstance = new QRCode(container, {
+                    text: fullUrl,
+                    width: 170,
+                    height: 170,
+                    colorDark: "#2C1810",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            } catch (e) {
+                console.error("QR generation error:", e);
+            }
+        };
+
+        window.copyQRLink = function() {
+            const urlText = document.getElementById('qr-url-preview').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = urlText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("تم نسخ رابط الطاولة بنجاح", "success");
+        };
+
+        // Security helper to prevent XSS
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Start App
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
+```
