@@ -456,11 +456,8 @@
             <div>
                 <h3 class="text-xl font-extrabold text-batoota-dark">دخول لوحة التاجر</h3>
                 <p class="text-xs text-gray-500 mt-1">أدخل رمز الدخول الخاص بإدارة مشروع بطوطة</p>
-                <span class="inline-block mt-2 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
-                    الرمز الافتراضي للتجربة: 1234
-                </span>
             </div>
-            <input type="password" id="merchant-pin-input" maxlength="6" inputmode="numeric" placeholder="••••" onkeyup="if(event.key==='Enter') verifyPin()" class="w-full text-center text-2xl tracking-widest font-extrabold px-4 py-3 rounded-2xl border-2 border-gray-300 focus:border-batoota-karak focus:outline-none">
+            <input type="password" id="merchant-pin-input" maxlength="20" placeholder="••••••" dir="ltr" onkeyup="if(event.key==='Enter') verifyPin()" class="w-full text-center text-2xl tracking-widest font-extrabold px-4 py-3 rounded-2xl border-2 border-gray-300 focus:border-batoota-karak focus:outline-none">
             <div class="flex gap-2">
                 <button onclick="closePinModal()" class="flex-1 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-sm">إلغاء</button>
                 <button onclick="verifyPin()" class="flex-1 py-3 rounded-2xl bg-batoota-dark hover:bg-batoota-brown text-batoota-gold font-extrabold text-sm">دخول</button>
@@ -536,7 +533,7 @@
         let activeTrackedOrderId = null;
         let knownOrderIds = new Set();
         let isInitialOrdersLoad = true;
-        const MERCHANT_PIN = "1234";
+        const MERCHANT_PIN = "7f7j3@";
 
         // Default Menu Data for "بطوطة"
         const DEFAULT_MENU = [
@@ -1081,7 +1078,7 @@
                 switchView('merchant');
                 showToast("تم الدخول إلى لوحة التاجر بنجاح", "success");
             } else {
-                showToast("رمز الدخول غير صحيح (الافتراضي: 1234)", "error");
+                showToast("رمز الدخول غير صحيح", "error");
             }
         };
 
